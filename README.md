@@ -1,0 +1,1 @@
+This is an idea that came from me and I made it tangible with the help of artificial intelligence. In this repository I will only upload the images of the flags I need, and that's it. Thanks for reading.

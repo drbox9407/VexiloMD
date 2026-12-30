@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VexiloM3 — Enciclopedia de Banderas del Mundo</title>
+
+  <style>
+    /* =========================================================================
+       1. TOKENS DE DISEÑO MATERIAL DESIGN 3 (M3) - MODO OSCURO Y CLARO
+       ========================================================================= */
+    :root,
+    [data-theme="dark"] {
+      --md-sys-color-primary: #a8c7fa;
+      --md-sys-color-on-primary: #062e6f;
+      --md-sys-color-primary-container: #0842a0;
+      --md-sys-color-on-primary-container: #d3e3fd;
+
+      --md-sys-color-secondary: #c2c7cf;
+      --md-sys-color-on-secondary: #2c3137;
+      --md-sys-color-secondary-container: #333b48;
+      --md-sys-color-on-secondary-container: #e0e3e9;
+
+      --md-sys-color-tertiary: #e0b7f1;
+      --md-sys-color-on-tertiary: #422352;
+      --md-sys-color-tertiary-container: #59396a;
+      --md-sys-color-on-tertiary-container: #f5d9ff;
+
+      --md-sys-color-surface: #0e1116;
+      --md-sys-color-surface-dim: #0b0e12;
+      --md-sys-color-surface-container-low: #161b22;
+      --md-sys-color-surface-container: #1c222b;
+      --md-sys-color-surface-container-high: #232a35;
+      --md-sys-color-surface-container-highest: #2c3442;
+
+      --md-sys-color-on-surface: #e6edf3;
+      --md-sys-color-on-surface-variant: #9aa4b2;
+      --md-sys-color-outline: #444d5c;
+      --md-sys-color-outline-variant: #2d3440;
+
+      --md-sys-color-error: #ffb4ab;
+      --flag-backdrop: rgba(255, 255, 255, 0.055);
+      --badge-bg: rgba(14, 17, 22, 0.82);
+      --card-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+      --card-shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.45);
+      --modal-backdrop: rgba(6, 9, 14, 0.76);
+    }
+
+    [data-theme="light"] {
+      --md-sys-color-primary: #0b57d0;
+      --md-sys-color-on-primary: #ffffff;
+      --md-sys-color-primary-container: #d3e3fd;
+      --md-sys-color-on-primary-container: #041e49;
+
+      --md-sys-color-secondary: #535a66;
+      --md-sys-color-on-secondary: #ffffff;
+      --md-sys-color-secondary-container: #dfe3ea;
+      --md-sys-color-on-secondary-container: #161c24;
+
+      --md-sys-color-tertiary: #6e4582;
+      --md-sys-color-on-tertiary: #ffffff;
+      --md-sys-color-tertiary-container: #f3d9ff;
+      --md-sys-color-on-tertiary-container: #280a39;
+
+      --md-sys-color-surface: #f4f6fa;
+      --md-sys-color-surface-dim: #e8ecf2;
+      --md-sys-color-surface-container-low: #ffffff;
+      --md-sys-color-surface-container: #edf1f7;
+      --md-sys-color-surface-container-high: #e4e9f2;
+      --md-sys-color-surface-container-highest: #dbe1ec;
+
+      --md-sys-color-on-surface: #181c22;
+      --md-sys-color-on-surface-variant: #525c6b;
+      --md-sys-color-outline: #b4bcc9;
+      --md-sys-color-outline-variant: #d6dce6;
+
+      --md-sys-color-error: #b3261e;
+      --flag-backdrop: rgba(15, 23, 42, 0.055);
+      --badge-bg: rgba(255, 255, 255, 0.88);
+      --card-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --card-shadow-hover: 0 12px 28px rgba(15, 23, 42, 0.14);
+      --modal-backdrop: rgba(15, 23, 42, 0.5);
+    }
+
+    /* =========================================================================
+       2. RESET GLOBAL (EVITA BORDES E INPUTS BLANCOS EN ANDROID WEBVIEW)
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--md-sys-color-surface);
+      color: var(--md-sys-color-on-surface);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.5;
+      transition: background-color 0.3s cubic-bezier(0.2, 0, 0, 1),
+                  color 0.3s cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      appearance: none;
+      -webkit-appearance: none;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .svg-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .svg-icon-sm {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .svg-icon-lg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       3. LAYOUT PRINCIPAL Y CABECERA (TOP APP BAR M3)
+       ========================================================================= */
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 0 24px;
+      }
+    }
+
+    .m3-top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      width: 100%;
+      background-color: var(--md-sys-color-surface-container-low);
+      border-bottom: 1px solid var(--md-sys-color-outline-variant);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .brand-subtitle {
+      font-size: 0.78rem;
+      color: var(--md-sys-color-on-surface-variant);
+      line-height: 1.25;
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .counter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 9999px;
+      background-color: var(--md-sys-color-surface-container-high);
+      color: var(--md-sys-color-on-surface-variant);
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .btn-primary-tonal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 9999px;
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      font-size: 0.85rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: transform 0.2s ease, filter 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-primary-tonal:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-primary-tonal:active {
+      transform: scale(0.95);
+    }
+
+    .btn-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 9999px;
+      background-color: var(--md-sys-color-surface-container-high);
+      color: var(--md-sys-color-on-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-icon:hover {
+      background-color: var(--md-sys-color-surface-container-highest);
+    }
+
+    .btn-icon:active {
+      transform: scale(0.93);
+    }
+
+    /* =========================================================================
+       4. BÚSQUEDA Y CHIPS DE FILTRO M3
+       ========================================================================= */
+    main {
+      padding: 20px 0 56px;
+    }
+
+    .controls-section {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .m3-search-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 640px;
+      padding: 10px 14px 10px 16px;
+      border-radius: 9999px;
+      background-color: var(--md-sys-color-surface-container-high);
+      border: 1.5px solid var(--md-sys-color-outline-variant);
+      transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .m3-search-box:focus-within {
+      background-color: var(--md-sys-color-surface-container-low);
+      border-color: var(--md-sys-color-primary);
+      box-shadow: 0 0 0 3px rgba(168, 199, 250, 0.16);
+    }
+
+    .m3-search-icon {
+      color: var(--md-sys-color-on-surface-variant);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .m3-search-input {
+      width: 100%;
+      flex: 1 1 auto;
+      min-width: 0;
+      background: transparent;
+      color: var(--md-sys-color-on-surface);
+      font-size: 0.95rem;
+      line-height: 1.4;
+      padding: 2px 0;
+    }
+
+    .m3-search-input::placeholder {
+      color: var(--md-sys-color-on-surface-variant);
+      opacity: 0.9;
+    }
+
+    .clear-search-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      background-color: var(--md-sys-color-surface-container-highest);
+      color: var(--md-sys-color-on-surface);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.18s ease, background-color 0.18s ease;
+    }
+
+    .clear-search-btn.visible {
+      display: inline-flex;
+    }
+
+    .clear-search-btn:active {
+      transform: scale(0.9);
+    }
+
+    .chips-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .chips-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .m3-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px;
+      border-radius: 9999px;
+      background-color: var(--md-sys-color-surface-container);
+      color: var(--md-sys-color-on-surface-variant);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      font-size: 0.85rem;
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .m3-chip:hover {
+      background-color: var(--md-sys-color-surface-container-high);
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .m3-chip.active {
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      border-color: transparent;
+      font-weight: 700;
+    }
+
+    /* =========================================================================
+       5. CUADRÍCULA DE CARTAS DE BANDERAS (RESPONSIVA)
+       ========================================================================= */
+    .flags-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 580px) {
+      .flags-grid {
+        grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      }
+    }
+
+    .m3-flag-card {
+      background-color: var(--md-sys-color-surface-container-low);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: 24px;
+      overflow: hidden;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: var(--card-shadow);
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(18px) scale(0.98);
+      animation: cardFadeUp 0.42s cubic-bezier(0.2, 0, 0, 1) forwards;
+      transition: transform 0.28s cubic-bezier(0.2, 0, 0, 1),
+                  box-shadow 0.28s cubic-bezier(0.2, 0, 0, 1),
+                  border-color 0.25s ease,
+                  background-color 0.3s ease;
+    }
+
+    .m3-flag-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--md-sys-color-primary);
+      box-shadow: var(--card-shadow-hover);
+    }
+
+    .m3-flag-card:active {
+      transform: translateY(-1px) scale(0.985);
+    }
+
+    @keyframes cardFadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Contenedor de la bandera con position: relative para el badge */
+    .flag-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      background-color: var(--flag-backdrop);
+      border-radius: 16px;
+      border: 1px solid var(--md-sys-color-outline-variant);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      overflow: hidden;
+    }
+
+    .flag-img-wrap {
+      width: 100%;
+      height: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.22));
+    }
+
+    .flag-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 14px;
+      display: block;
+      transition: transform 0.35s cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .m3-flag-card:hover .flag-img {
+      transform: scale(1.05);
+    }
+
+    /* Badge de categoría SIEMPRE dentro de la carta */
+    .category-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background-color: var(--badge-bg);
+      color: var(--md-sys-color-on-surface);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .card-body {
+      padding: 0 4px 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--md-sys-color-on-surface);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-meta-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .card-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: var(--md-sys-color-on-surface-variant);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-meta-item strong {
+      color: var(--md-sys-color-on-surface);
+      font-weight: 600;
+    }
+
+    .meta-icon-capital {
+      color: var(--md-sys-color-primary);
+      display: flex;
+      align-items: center;
+    }
+
+    .meta-icon-year {
+      color: var(--md-sys-color-tertiary);
+      display: flex;
+      align-items: center;
+    }
+
+    /* =========================================================================
+       6. ESTADO VACÍO
+       ========================================================================= */
+    .empty-state {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 64px 20px;
+      gap: 12px;
+    }
+
+    .empty-state.visible {
+      display: flex;
+    }
+
+    .empty-icon-box {
+      width: 64px;
+      height: 64px;
+      border-radius: 20px;
+      background-color: var(--md-sys-color-surface-container-high);
+      color: var(--md-sys-color-on-surface-variant);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 4px;
+    }
+
+    .empty-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .empty-desc {
+      font-size: 0.9rem;
+      color: var(--md-sys-color-on-surface-variant);
+      max-width: 360px;
+    }
+
+    /* =========================================================================
+       7. MODALES M3 (DETALLE Y AÑADIR BANDERA)
+       ========================================================================= */
+    .m3-modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background-color: var(--modal-backdrop);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .m3-modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .m3-modal-dialog {
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      background-color: var(--md-sys-color-surface-container-low);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: 28px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      transform: translateY(20px) scale(0.95);
+      opacity: 0;
+      transition: transform 0.28s cubic-bezier(0.2, 0, 0, 1),
+                  opacity 0.24s ease;
+    }
+
+    .m3-modal-overlay.open .m3-modal-dialog {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px 12px;
+      gap: 12px;
+    }
+
+    .modal-header-bordered {
+      border-bottom: 1px solid var(--md-sys-color-outline-variant);
+      padding-bottom: 14px;
+    }
+
+    .modal-body {
+      padding: 12px 20px 22px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .modal-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .modal-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .modal-stats-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 440px) {
+      .modal-stats-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .stat-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 16px;
+      background-color: var(--md-sys-color-surface-container);
+    }
+
+    .stat-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .stat-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .stat-value {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .desc-box {
+      padding: 14px;
+      border-radius: 16px;
+      background-color: var(--md-sys-color-surface-container);
+    }
+
+    .desc-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--md-sys-color-on-surface-variant);
+      margin-bottom: 6px;
+    }
+
+    .desc-text {
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--md-sys-color-on-surface);
+    }
+
+    /* Formulario */
+    .form-note {
+      font-size: 0.78rem;
+      line-height: 1.45;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background-color: var(--md-sys-color-surface-container);
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .m3-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background-color: var(--md-sys-color-surface-container);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      color: var(--md-sys-color-on-surface);
+      font-size: 0.9rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .m3-input:focus {
+      border-color: var(--md-sys-color-primary);
+      box-shadow: 0 0 0 3px rgba(168, 199, 250, 0.16);
+    }
+
+    select.m3-input option {
+      background-color: var(--md-sys-color-surface-container-low);
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .form-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      padding-top: 6px;
+    }
+
+    .btn-text {
+      padding: 9px 16px;
+      border-radius: 9999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .btn-text:hover {
+      background-color: var(--md-sys-color-surface-container-high);
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .btn-filled {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 20px;
+      border-radius: 9999px;
+      background-color: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+      font-size: 0.88rem;
+      font-weight: 700;
+      transition: transform 0.18s ease, opacity 0.18s ease;
+    }
+
+    .btn-filled:active {
+      transform: scale(0.95);
+    }
+
+    .btn-danger-icon {
+      display: none;
+      color: var(--md-sys-color-error);
+    }
+
+    .btn-danger-icon.visible {
+      display: inline-flex;
+    }
+
+    /* Toast / Snackbar M3 */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translate(-50%, 20px);
+      z-index: 60;
+      padding: 12px 20px;
+      border-radius: 14px;
+      background-color: var(--md-sys-color-on-surface);
+      color: var(--md-sys-color-surface);
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      white-space: nowrap;
+      transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       CABECERA MATERIAL DESIGN 3
+       ========================================================================= -->
+  <header class="m3-top-bar">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg class="svg-icon-lg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M14.4 6L14 4H5v17h2v-7h5.6l.4 2h7V6h-5.6z"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title">VexiloM3</h1>
+          <p class="brand-subtitle">Enciclopedia de banderas actuales, históricas e imperios</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span class="counter-pill" id="totalCounterBadge">
+          <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          </svg>
+          <span id="totalCountText">0 banderas</span>
+        </span>
+
+        <button class="btn-primary-tonal" id="openAddModalBtn" type="button" title="Añadir nueva bandera">
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+          <span>Añadir</span>
+        </button>
+
+        <button class="btn-icon" id="themeToggleBtn" type="button" aria-label="Cambiar entre modo claro y oscuro" title="Cambiar tema">
+          <svg id="themeIconSvg" class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       CONTENIDO PRINCIPAL
+       ========================================================================= -->
+  <main class="container">
+    <section class="controls-section">
+      <!-- Barra de búsqueda M3 -->
+      <div class="m3-search-box">
+        <span class="m3-search-icon" aria-hidden="true">
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+          </svg>
+        </span>
+        <input
+          id="searchInput"
+          class="m3-search-input"
+          type="text"
+          placeholder="Buscar por país, capital, imperio..."
+          autocomplete="off"
+        />
+        <button id="clearSearchBtn" class="clear-search-btn" type="button" aria-label="Limpiar búsqueda" title="Limpiar búsqueda">
+          <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Chips de Filtro M3 -->
+      <div class="chips-row" id="filterChipsContainer">
+        <button class="m3-chip active" type="button" data-filter="Todos">
+          <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+          Todos
+        </button>
+        <button class="m3-chip" type="button" data-filter="Actual">
+          <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+          Países Actuales
+        </button>
+        <button class="m3-chip" type="button" data-filter="Pasado">
+          <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+          </svg>
+          Estados del Pasado
+        </button>
+        <button class="m3-chip" type="button" data-filter="Imperio">
+          <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/>
+          </svg>
+          Imperios
+        </button>
+        <button class="m3-chip" type="button" data-filter="Territorio">
+          <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+          </svg>
+          Territorios
+        </button>
+      </div>
+    </section>
+
+    <!-- Cuadrícula de cartas -->
+    <section id="flagsGrid" class="flags-grid"></section>
+
+    <!-- Estado vacío -->
+    <section id="emptyState" class="empty-state">
+      <div class="empty-icon-box">
+        <svg class="svg-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+      </div>
+      <h2 class="empty-title">No se encontraron banderas</h2>
+      <p class="empty-desc">Prueba con otro nombre, capital o año, o selecciona una categoría diferente.</p>
+      <button id="resetFiltersBtn" class="btn-primary-tonal" type="button">Mostrar todas</button>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       MODAL 1: DETALLE DE LA BANDERA
+       ========================================================================= -->
+  <div id="detailModal" class="m3-modal-overlay" role="dialog" aria-modal="true">
+    <div class="m3-modal-dialog">
+      <div class="modal-header">
+        <span id="modalCategoryChip" class="modal-chip">Categoría</span>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button id="modalDeleteCustomBtn" class="btn-icon btn-danger-icon" type="button" title="Eliminar bandera personalizada">
+            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6m5 0V4h4v2"/>
+            </svg>
+          </button>
+          <button id="closeDetailModalBtn" class="btn-icon" type="button" aria-label="Cerrar diálogo">
+            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+              <path d="M18 6 6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div class="flag-stage" style="aspect-ratio: 16 / 10;">
+          <div class="flag-img-wrap">
+            <img id="modalFlagImg" src="" alt="" class="flag-img" />
+          </div>
+        </div>
+
+        <h2 id="modalFlagName" class="modal-title"></h2>
+
+        <div class="modal-stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon" style="background-color: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container);">
+              <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/>
+              </svg>
+            </div>
+            <div style="min-width:0;">
+              <p class="stat-label">Capital</p>
+              <p id="modalCapital" class="stat-value"></p>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon" style="background-color: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container);">
+              <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+            </div>
+            <div style="min-width:0;">
+              <p class="stat-label">Año / Periodo</p>
+              <p id="modalYear" class="stat-value"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="desc-box">
+          <p class="desc-label">
+            <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+            </svg>
+            Reseña histórica
+          </p>
+          <p id="modalDescription" class="desc-text"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 2: AÑADIR BANDERA PERSONALIZADA
+       ========================================================================= -->
+  <div id="addModal" class="m3-modal-overlay" role="dialog" aria-modal="true">
+    <div class="m3-modal-dialog">
+      <div class="modal-header modal-header-bordered">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span style="color: var(--md-sys-color-primary); display:flex;">
+            <svg class="svg-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/>
+            </svg>
+          </span>
+          <h2 style="font-size:1.1rem; font-weight:700;">Añadir nueva bandera</h2>
+        </div>
+        <button id="closeAddModalBtn" class="btn-icon" type="button" aria-label="Cerrar">
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="addFlagForm" class="modal-body">
+        <p class="form-note">
+          Las banderas que añadas aquí se guardan en tu navegador (<code>localStorage</code>). Si quieres dejarlas fijas en el archivo, agrégalas al array <strong>FLAGS_DATA</strong> en el código.
+        </p>
+
+        <div class="form-group">
+          <label class="form-label" for="inputNombre">Nombre del país, estado o imperio *</label>
+          <input id="inputNombre" class="m3-input" type="text" required placeholder="Ej. Imperio Bizantino" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="inputBandera">URL de la imagen de la bandera *</label>
+          <input id="inputBandera" class="m3-input" type="url" required placeholder="https://upload.wikimedia.org/..." />
+        </div>
+
+        <div class="modal-stats-grid">
+          <div class="form-group">
+            <label class="form-label" for="inputCapital">Capital *</label>
+            <input id="inputCapital" class="m3-input" type="text" required placeholder="Ej. Constantinopla" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="inputAnio">Año / Periodo *</label>
+            <input id="inputAnio" class="m3-input" type="text" required placeholder="Ej. 330 – 1453" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="inputCategoria">Categoría *</label>
+          <select id="inputCategoria" class="m3-input">
+            <option value="Actual">Actual</option>
+            <option value="Pasado">Pasado</option>
+            <option value="Imperio">Imperio</option>
+            <option value="Territorio">Territorio</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="inputDescripcion">Descripción histórica</label>
+          <textarea id="inputDescripcion" class="m3-input" rows="3" placeholder="Breve historia o dato curioso de esta bandera..."></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" id="cancelAddBtn" class="btn-text">Cancelar</button>
+          <button type="submit" class="btn-filled">Guardar bandera</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast / Snackbar M3 -->
+  <div id="toast" class="toast"></div>
+
+  <!-- =========================================================================
+       JAVASCRIPT: DATOS, ICONOS Y LÓGICA
+       ========================================================================= -->
+  <script>
+    /**
+     * =========================================================================
+     * HELPER PARA BANDERAS SVG OFFLINE
+     * =========================================================================
+     * Convierte cualquier string SVG en una data URL lista para <img src="...">.
+     * Así las banderas históricas e imperios cargan al instante sin internet.
+     */
+    const svgFlag = (svg) =>
+      "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg.trim());
+
+    /**
+     * =========================================================================
+     * GUÍA RÁPIDA PARA AÑADIR TUS PROPIAS BANDERAS EN EL CÓDIGO
+     * =========================================================================
+     * Copia y pega un bloque { ... } dentro de FLAGS_DATA con estos campos:
+     *   nombre      : Nombre del país, estado, imperio o territorio.
+     *   bandera     : URL de imagen (FlagCDN, ruta local) O svgFlag(`<svg>...</svg>`).
+     *   capital     : Nombre de la capital.
+     *   anio        : Año de creación o periodo (ej. "1819 – 1831").
+     *   categoria   : "Actual" | "Pasado" | "Imperio" | "Territorio"
+     *   descripcion : Reseña histórica breve.
+     * =========================================================================
+     */
+    const FLAGS_DATA = [
+      // --- PAÍSES ACTUALES ---
+      {
+        nombre: "Colombia",
+        bandera: "https://flagcdn.com/w640/co.png",
+        capital: "Bogotá",
+        anio: "1810 (Bandera: 1861)",
+        categoria: "Actual",
+        descripcion: "República sudamericana cuyo tricolor amarillo, azul y rojo fue heredado del estandarte de Francisco de Miranda y la Gran Colombia."
+      },
+      {
+        nombre: "Japón",
+        bandera: "https://flagcdn.com/w640/jp.png",
+        capital: "Tokio",
+        anio: "660 a. C. (Actual: 1999)",
+        categoria: "Actual",
+        descripcion: "Conocida como Nisshōki (bandera del sol en forma de disco) o Hinomaru, simboliza el sol naciente sobre un fondo blanco de pureza e integridad."
+      },
+      {
+        nombre: "Finlandia",
+        bandera: "https://flagcdn.com/w640/fi.png",
+        capital: "Helsinki",
+        anio: "1917 (Bandera: 1918)",
+        categoria: "Actual",
+        descripcion: "Su cruz nórdica azul sobre blanco representa los miles de lagos y el cielo finlandés rodeados por la nieve del invierno."
+      },
+      {
+        nombre: "Canadá",
+        bandera: "https://flagcdn.com/w640/ca.png",
+        capital: "Ottawa",
+        anio: "1867 (Bandera: 1965)",
+        categoria: "Actual",
+        descripcion: "La célebre hoja de arce roja de once puntas reemplazó a la antigua insignia colonial británica y se convirtió en un símbolo mundial de identidad canadiense."
+      },
+      {
+        nombre: "México",
+        bandera: "https://flagcdn.com/w640/mx.png",
+        capital: "Ciudad de México",
+        anio: "1821 (Actual: 1968)",
+        categoria: "Actual",
+        descripcion: "El escudo central retrata la leyenda mexica del águila devorando a una serpiente sobre un nopal, señal donde se fundó Tenochtitlan."
+      },
+      {
+        nombre: "España",
+        bandera: "https://flagcdn.com/w640/es.png",
+        capital: "Madrid",
+        anio: "1785 (Actual: 1981)",
+        categoria: "Actual",
+        descripcion: "La rojigualda nació como pabellón naval por orden de Carlos III para distinguirse fácilmente en alta mar de otras flotas europeas."
+      },
+      {
+        nombre: "Alemania",
+        bandera: "https://flagcdn.com/w640/de.png",
+        capital: "Berlín",
+        anio: "1871 (Actual: 1949)",
+        categoria: "Actual",
+        descripcion: "El tricolor negro, rojo y dorado surge de los uniformes del cuerpo libre de Lützow en el siglo XIX y simboliza unidad, derecho y libertad."
+      },
+
+      // --- ESTADOS DEL PASADO (SVG 100% OFFLINE) ---
+      {
+        nombre: "Gran Colombia",
+        bandera: svgFlag(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600">
+          <rect width="900" height="300" fill="#FCD116"/>
+          <rect y="300" width="900" height="150" fill="#003893"/>
+          <rect y="450" width="900" height="150" fill="#CE1126"/>
+          <g transform="translate(450,245)">
+            <ellipse rx="78" ry="88" fill="#8B5A2B" opacity="0.2"/>
+            <path d="M-55,-45 Q0,-85 55,-45 Q72,15 45,65 Q0,92 -45,65 Q-72,15 -55,-45Z" fill="#003893" stroke="#FCD116" stroke-width="8"/>
+            <path d="M-28,25 L0,-50 L28,25 Z" fill="#FCD116"/>
+            <circle cx="0" cy="-58" r="10" fill="#CE1126"/>
+            <path d="M-42,10 C-22,-10 22,-10 42,10" fill="none" stroke="#388E3C" stroke-width="8" stroke-linecap="round"/>
+            <rect x="-12" y="25" width="24" height="22" rx="4" fill="#CE1126"/>
+          </g>
+        </svg>`),
+        capital: "Bogotá",
+        anio: "1819 – 1831",
+        categoria: "Pasado",
+        descripcion: "República federativa creada por Simón Bolívar que integró los actuales territorios de Colombia, Venezuela, Ecuador y Panamá."
+      },
+      {
+        nombre: "Zaire",
+        bandera: svgFlag(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600">
+          <rect width="900" height="600" fill="#009543"/>
+          <circle cx="450" cy="300" r="185" fill="#F7D618"/>
+          <g transform="translate(450,300)">
+            <path d="M-22,125 L-18,-25 C-18,-42 18,-42 18,-25 L22,125 Z" fill="#8B4513"/>
+            <rect x="-32" y="-32" width="64" height="22" rx="6" fill="#4A2511"/>
+            <path d="M-16,-32 L-16,-88 C-16,-102 16,-102 16,-88 L16,-32 Z" fill="#6D3B18"/>
+            <path d="M0,-148 C34,-115 36,-72 0,-52 C-36,-72 -34,-115 0,-148 Z" fill="#CE1021"/>
+            <path d="M0,-122 C16,-104 16,-80 0,-68 C-16,-80 -16,-104 0,-122 Z" fill="#F7D618"/>
+          </g>
+        </svg>`),
+        capital: "Kinsasa",
+        anio: "1971 – 1997",
+        categoria: "Pasado",
+        descripcion: "Antiguo nombre de la República Democrática del Congo bajo Mobutu Sese Seko. Su bandera destacaba por el brazo sosteniendo una antorcha encendida."
+      },
+      {
+        nombre: "Vietnam del Sur",
+        bandera: svgFlag(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600">
+          <rect width="900" height="600" fill="#FFDF00"/>
+          <rect y="200" width="900" height="40" fill="#DA251D"/>
+          <rect y="280" width="900" height="40" fill="#DA251D"/>
+          <rect y="360" width="900" height="40" fill="#DA251D"/>
+        </svg>`),
+        capital: "Saigón",
+        anio: "1955 – 1975",
+        categoria: "Pasado",
+        descripcion: "Oficialmente República de Vietnam. Las tres franjas rojas sobre amarillo simbolizaban las tres regiones históricas del país: norte, centro y sur."
+      },
+      {
+        nombre: "República de Cospaia",
+        bandera: svgFlag(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600">
+          <rect width="900" height="600" fill="#FFFFFF"/>
+          <polygon points="0,0 900,0 0,600" fill="#111111"/>
+        </svg>`),
+        capital: "Cospaia",
+        anio: "1440 – 1826",
+        categoria: "Pasado",
+        descripcion: "Pequeñísima república italiana nacida por un error cartográfico entre los Estados Pontificios y Florencia. Famosa por el comercio libre de tabaco."
+      },
+      {
+        nombre: "Reino de Champasak",
+        bandera: svgFlag(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600">
+          <rect width="900" height="600" fill="#C8102E"/>
+          <rect width="900" height="600" fill="none" stroke="#F4C430" stroke-width="28"/>
+          <g transform="translate(450,300)">
+            <ellipse cx="0" cy="40" rx="115" ry="62" fill="#FFFFFF"/>
+            <circle cx="-110" cy="30" r="36" fill="#FFFFFF"/>
+            <path d="M-135,45 Q-155,95 -125,115 Q-105,95 -112,55" fill="#FFFFFF"/>
+            <rect x="-78" y="80" width="28" height="68" rx="8" fill="#FFFFFF"/>
+            <rect x="-25" y="82" width="28" height="66" rx="8" fill="#FFFFFF"/>
+            <rect x="28" y="82" width="28" height="66" rx="8" fill="#FFFFFF"/>
+            <rect x="75" y="80" width="28" height="68" rx="8" fill="#FFFFFF"/>
+            <path d="M-125,20 L-100,15 L-110,45 Z" fill="#C8102E" opacity="0.25"/>
+            <polygon points="-20,-90 0,-135 20,-90" fill="#F4C430"/>
+            <rect x="-35" y="-92" width="70" height="18" rx="6" fill="#F4C430"/>
+          </g>
+        </svg>`),
+        capital: "Champasak",
+        anio: "1713 – 1946",
+        categoria: "Pasado",
+        descripcion: "Antiguo reino del sur de Laos surgido tras la fragmentación del Reino de Lan Xang, posteriormente integrado como protectorado francés."
+      },
+
+      // --- IMPERIOS (SVG 100% OFFLINE) ---
+      {
+        nombre: "Imperio Romano",
+        bandera: svgFlag(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600">
+          <rect width="900" height="600" fill="#9E1B1B"/>
+          <rect x="34" y="34" width="832" height="532" fill="none" stroke="#E5B84B" stroke-width="18"/>
+          <g transform="translate(450,255)" fill="#E5B84B">
+            <path d="M-170,-40 C-110,-95 -35,-75 0,-30 C35,-75 110,-95 170,-40 C130,0 75,18 28,8 L0,55 L-28,8 C-75,18 -130,0 -170,-40 Z"/>
+            <circle cx="0" cy="-65" r="24"/>
+            <polygon points="18,-72 42,-65 18,-58"/>
+          </g>
+          <text x="450" y="425" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="112" letter-spacing="14" fill="#E5B84B">SPQR</text>
+        </svg>`),
+        capital: "Roma",
+        anio: "27 a. C. – 476 d. C.",
+        categoria: "Imperio",
+        descripcion: "Dominó el Mediterráneo durante siglos. El lema SPQR (Senatus Populusque Romanus) y el águila dorada eran el máximo símbolo del poder romano."
+      },
+      {
+        nombre: "Imperio Austriaco",
+        bandera: svgFlag(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600">
+          <rect width="900" height="300" fill="#111111"/>
+          <rect y="300" width="900" height="300" fill="#FCDD09"/>
+        </svg>`),
+        capital: "Viena",
+        anio: "1804 – 1867",
+        categoria: "Imperio",
+        descripcion: "Creado por Francisco I de Austria tras la disolución del Sacro Imperio Romano Germánico, usando el negro y oro de la Casa de Habsburgo."
+      },
+      {
+        nombre: "Imperio Español",
+        bandera: svgFlag(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600">
+          <rect width="900" height="600" fill="#FFFFFF"/>
+          <path d="M120,70 L780,530 M780,70 L120,530" stroke="#C60B1E" stroke-width="64" stroke-linecap="square"/>
+          <g stroke="#C60B1E" stroke-width="26" stroke-linecap="round">
+            <line x1="250" y1="160" x2="290" y2="115"/>
+            <line x1="360" y1="238" x2="400" y2="193"/>
+            <line x1="540" y1="362" x2="500" y2="407"/>
+            <line x1="650" y1="440" x2="610" y2="485"/>
+            <line x1="650" y1="160" x2="610" y2="115"/>
+            <line x1="540" y1="238" x2="500" y2="193"/>
+            <line x1="360" y1="362" x2="400" y2="407"/>
+            <line x1="250" y1="440" x2="290" y2="485"/>
+          </g>
+        </svg>`),
+        capital: "Madrid",
+        anio: "1492 – 1898",
+        categoria: "Imperio",
+        descripcion: "La Cruz de Borgoña ondeó en Europa, América, Asia y Oceanía durante siglos como la insignia militar y naval del imperio global español."
+      },
+
+      // --- TERRITORIOS ---
+      {
+        nombre: "Groenlandia",
+        bandera: "https://flagcdn.com/w640/gl.png",
+        capital: "Nuuk",
+        anio: "Bandera: 1985",
+        categoria: "Territorio",
+        descripcion: "Territorio autónomo del Reino de Dinamarca. Diseñada por Thue Christiansen, evoca el sol reflejado sobre el hielo ártico."
+      },
+      {
+        nombre: "Puerto Rico",
+        bandera: "https://flagcdn.com/w640/pr.png",
+        capital: "San Juan",
+        anio: "Bandera: 1895",
+        categoria: "Territorio",
+        descripcion: "Estado libre asociado de EE. UU. con una fuerte identidad cultural caribeña; sus colores están invertidos respecto a la bandera de Cuba."
+      }
+    ];
+
+    const STORAGE_KEY_CUSTOM = "vexilom3_custom_flags_v1";
+    const STORAGE_KEY_THEME = "vexilom3_theme_v1";
+
+    const ICONS = {
+      Actual: `<svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>`,
+      Pasado: `<svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+      Imperio: `<svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>`,
+      Territorio: `<svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
+      capital: `<svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></svg>`,
+      calendar: `<svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`,
+      sun: `<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>`,
+      moon: `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`
+    };
+
+    const FALLBACK_SVG =
+      "data:image/svg+xml;charset=UTF-8," +
+      encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200">
+          <rect width="300" height="200" rx="12" fill="#2c3442"/>
+          <path d="M125 65h50v35h-50z" fill="#9aa4b2" opacity="0.5"/>
+          <line x1="125" y1="65" x2="125" y2="140" stroke="#e6edf3" stroke-width="5" stroke-linecap="round"/>
+          <text x="150" y="168" font-family="sans-serif" font-size="13" fill="#9aa4b2" text-anchor="middle">Imagen no disponible</text>
+        </svg>`
+      );
+
+    let currentFilter = "Todos";
+    let searchQuery = "";
+    let customFlags = loadCustomFlags();
+    let activeModalFlag = null;
+
+    const htmlEl = document.documentElement;
+    const themeToggleBtn = document.getElementById("themeToggleBtn");
+    const themeIconSvg = document.getElementById("themeIconSvg");
+    const flagsGrid = document.getElementById("flagsGrid");
+    const emptyState = document.getElementById("emptyState");
+    const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    const filterChips = document.querySelectorAll(".m3-chip");
+    const totalCountText = document.getElementById("totalCountText");
+    const resetFiltersBtn = document.getElementById("resetFiltersBtn");
+
+    const detailModal = document.getElementById("detailModal");
+    const closeDetailModalBtn = document.getElementById("closeDetailModalBtn");
+    const modalDeleteCustomBtn = document.getElementById("modalDeleteCustomBtn");
+
+    const addModal = document.getElementById("addModal");
+    const openAddModalBtn = document.getElementById("openAddModalBtn");
+    const closeAddModalBtn = document.getElementById("closeAddModalBtn");
+    const cancelAddBtn = document.getElementById("cancelAddBtn");
+    const addFlagForm = document.getElementById("addFlagForm");
+    const toastEl = document.getElementById("toast");
+
+    function loadCustomFlags() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_CUSTOM);
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveCustomFlags() {
+      try {
+        localStorage.setItem(STORAGE_KEY_CUSTOM, JSON.stringify(customFlags));
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, 2800);
+    }
+
+    function initTheme() {
+      const saved = localStorage.getItem(STORAGE_KEY_THEME) || "dark";
+      applyTheme(saved);
+    }
+
+    function applyTheme(theme) {
+      htmlEl.setAttribute("data-theme", theme);
+      themeIconSvg.innerHTML = theme === "dark" ? ICONS.sun : ICONS.moon;
+      localStorage.setItem(STORAGE_KEY_THEME, theme);
+    }
+
+    themeToggleBtn.addEventListener("click", () => {
+      const next = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+    });
+
+    function renderFlags() {
+      const all = [...customFlags, ...FLAGS_DATA];
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = all.filter((item) => {
+        const matchCat = currentFilter === "Todos" || item.categoria === currentFilter;
+        const matchQ =
+          !q ||
+          item.nombre.toLowerCase().includes(q) ||
+          item.capital.toLowerCase().includes(q) ||
+          item.anio.toLowerCase().includes(q) ||
+          item.categoria.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      totalCountText.textContent = `${filtered.length} ${filtered.length === 1 ? "bandera" : "banderas"}`;
+      flagsGrid.innerHTML = "";
+
+      if (filtered.length === 0) {
+        flagsGrid.style.display = "none";
+        emptyState.classList.add("visible");
+        return;
+      }
+
+      flagsGrid.style.display = "grid";
+      emptyState.classList.remove("visible");
+
+      filtered.forEach((flag, index) => {
+        const card = document.createElement("article");
+        card.className = "m3-flag-card";
+        card.style.animationDelay = `${Math.min(index * 40, 400)}ms`;
+        const catIcon = ICONS[flag.categoria] || ICONS.Actual;
+
+        card.innerHTML = `
+          <div class="flag-stage">
+            <div class="flag-img-wrap">
+              <img
+                src="${flag.bandera}"
+                alt="Bandera de ${flag.nombre}"
+                class="flag-img"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='${FALLBACK_SVG}';"
+              />
+            </div>
+            <span class="category-badge">${catIcon}<span>${flag.categoria}</span></span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title" title="${flag.nombre}">${flag.nombre}</h3>
+            <div class="card-meta-list">
+              <div class="card-meta-item">
+                <span class="meta-icon-capital">${ICONS.capital}</span>
+                <span><strong>Capital:</strong> ${flag.capital}</span>
+              </div>
+              <div class="card-meta-item">
+                <span class="meta-icon-year">${ICONS.calendar}</span>
+                <span><strong>Año:</strong> ${flag.anio}</span>
+              </div>
+            </div>
+          </div>
+        `;
+
+        card.addEventListener("click", () => openDetailModal(flag));
+        flagsGrid.appendChild(card);
+      });
+    }
+
+    function openDetailModal(flag) {
+      activeModalFlag = flag;
+      const img = document.getElementById("modalFlagImg");
+      img.src = flag.bandera;
+      img.alt = `Bandera de ${flag.nombre}`;
+      img.onerror = function () {
+        this.onerror = null;
+        this.src = FALLBACK_SVG;
+      };
+      document.getElementById("modalFlagName").textContent = flag.nombre;
+      document.getElementById("modalCapital").textContent = flag.capital;
+      document.getElementById("modalYear").textContent = flag.anio;
+      document.getElementById("modalDescription").textContent =
+        flag.descripcion || "Sin descripción histórica registrada.";
+      document.getElementById("modalCategoryChip").innerHTML =
+        `${ICONS[flag.categoria] || ""}<span>${flag.categoria}</span>`;
+
+      modalDeleteCustomBtn.classList.toggle("visible", Boolean(flag.isCustom));
+      detailModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeDetailModal() {
+      detailModal.classList.remove("open");
+      document.body.style.overflow = "";
+      activeModalFlag = null;
+    }
+
+    closeDetailModalBtn.addEventListener("click", closeDetailModal);
+    detailModal.addEventListener("click", (e) => {
+      if (e.target === detailModal) closeDetailModal();
+    });
+
+    modalDeleteCustomBtn.addEventListener("click", () => {
+      if (!activeModalFlag || !activeModalFlag.isCustom) return;
+      customFlags = customFlags.filter((f) => f.id !== activeModalFlag.id);
+      saveCustomFlags();
+      closeDetailModal();
+      renderFlags();
+      showToast("Bandera personalizada eliminada");
+    });
+
+    function openAddModal() {
+      addFlagForm.reset();
+      addModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeAddModal() {
+      addModal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    openAddModalBtn.addEventListener("click", openAddModal);
+    closeAddModalBtn.addEventListener("click", closeAddModal);
+    cancelAddBtn.addEventListener("click", closeAddModal);
+    addModal.addEventListener("click", (e) => {
+      if (e.target === addModal) closeAddModal();
+    });
+
+    addFlagForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const newFlag = {
+        id: `custom_${Date.now()}`,
+        isCustom: true,
+        nombre: document.getElementById("inputNombre").value.trim(),
+        bandera: document.getElementById("inputBandera").value.trim(),
+        capital: document.getElementById("inputCapital").value.trim(),
+        anio: document.getElementById("inputAnio").value.trim(),
+        categoria: document.getElementById("inputCategoria").value,
+        descripcion:
+          document.getElementById("inputDescripcion").value.trim() ||
+          "Bandera añadida por el usuario."
+      };
+      customFlags.unshift(newFlag);
+      saveCustomFlags();
+      closeAddModal();
+      currentFilter = "Todos";
+      updateActiveChip();
+      renderFlags();
+      showToast(`"${newFlag.nombre}" añadida a tu colección`);
+    });
+
+    function updateActiveChip() {
+      filterChips.forEach((chip) => {
+        chip.classList.toggle("active", chip.dataset.filter === currentFilter);
+      });
+    }
+
+    filterChips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        currentFilter = chip.dataset.filter;
+        updateActiveChip();
+        renderFlags();
+      });
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle("visible", Boolean(searchQuery));
+      renderFlags();
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      searchQuery = "";
+      clearSearchBtn.classList.remove("visible");
+      searchInput.focus();
+      renderFlags();
+    });
+
+    resetFiltersBtn.addEventListener("click", () => {
+      currentFilter = "Todos";
+      searchQuery = "";
+      searchInput.value = "";
+      clearSearchBtn.classList.remove("visible");
+      updateActiveChip();
+      renderFlags();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (detailModal.classList.contains("open")) closeDetailModal();
+        if (addModal.classList.contains("open")) closeAddModal();
+      }
+    });
+
+    initTheme();
+    renderFlags();
+  </script>
+</body>
+</html>

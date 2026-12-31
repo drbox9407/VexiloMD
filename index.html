@@ -3,59 +3,59 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VexiloM3 - Enciclopedia de Banderas</title>
-  <style>
-    :root {
-      --md-radius-card: 20px;
-      --md-radius-flag: 14px;
-      --md-radius-pill: 999px;
-      --md-transition: 220ms cubic-bezier(0.2, 0, 0, 1);
-    }
+  <title>VexiloM3 — Enciclopedia de Banderas del Mundo</title>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+
+  <style>
+    :root,
     [data-theme="dark"] {
-      --bg: #0f1318;
-      --surface: #171c23;
-      --surface-high: #222934;
-      --surface-variant: #2c3542;
-      --outline: #3f4a59;
-      --text: #e6ecf3;
-      --text-muted: #a6b2c2;
-      --primary: #8ab4f8;
-      --on-primary: #0b2246;
-      --primary-container: #1b3a6b;
-      --on-primary-container: #d8e6ff;
-      --backdrop: rgba(4, 7, 12, 0.78);
-      --icon-actual-bg: #16382b;
-      --icon-actual-fg: #6ee7b7;
-      --icon-pasado-bg: #3a2b14;
-      --icon-pasado-fg: #fbbf24;
-      --icon-imperios-bg: #3b1929;
-      --icon-imperios-fg: #f472b6;
-      --icon-territorios-bg: #1e2746;
-      --icon-territorios-fg: #93c5fd;
+      --md-primary: #a8c7fa;
+      --md-on-primary: #062e6f;
+      --md-primary-container: #0842a0;
+      --md-on-primary-container: #d3e3fd;
+      --md-secondary-container: #39404b;
+      --md-on-secondary-container: #e0e3e9;
+      --md-tertiary-container: #59396a;
+      --md-on-tertiary-container: #f5d9ff;
+      --md-surface: #0e1116;
+      --md-surface-low: #161b22;
+      --md-surface-container: #1c222b;
+      --md-surface-high: #232a35;
+      --md-surface-highest: #2c3442;
+      --md-on-surface: #e6edf3;
+      --md-on-surface-variant: #9aa4b2;
+      --md-outline: #444d5c;
+      --md-outline-variant: #2d3440;
+      --md-error: #ffb4ab;
+      --md-backdrop: rgba(6, 9, 14, 0.78);
+      --md-shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.45);
     }
 
     [data-theme="light"] {
-      --bg: #f4f7fb;
-      --surface: #ffffff;
-      --surface-high: #eef2f7;
-      --surface-variant: #e2e8f0;
-      --outline: #cbd5e1;
-      --text: #111827;
-      --text-muted: #4b5563;
-      --primary: #1a56db;
-      --on-primary: #ffffff;
-      --primary-container: #dbeafe;
-      --on-primary-container: #1e3a8a;
-      --backdrop: rgba(15, 23, 42, 0.62);
-      --icon-actual-bg: #dcfce7;
-      --icon-actual-fg: #047857;
-      --icon-pasado-bg: #fef3c7;
-      --icon-pasado-fg: #b45309;
-      --icon-imperios-bg: #fce7f3;
-      --icon-imperios-fg: #be185d;
-      --icon-territorios-bg: #dbeafe;
-      --icon-territorios-fg: #1d4ed8;
+      --md-primary: #0b57d0;
+      --md-on-primary: #ffffff;
+      --md-primary-container: #d3e3fd;
+      --md-on-primary-container: #041e49;
+      --md-secondary-container: #dfe3ea;
+      --md-on-secondary-container: #161c24;
+      --md-tertiary-container: #f3d9ff;
+      --md-on-tertiary-container: #280a39;
+      --md-surface: #f4f6fa;
+      --md-surface-low: #ffffff;
+      --md-surface-container: #edf1f7;
+      --md-surface-high: #e4e9f2;
+      --md-surface-highest: #dbe1ec;
+      --md-on-surface: #181c22;
+      --md-on-surface-variant: #525c6b;
+      --md-outline: #b4bcc9;
+      --md-outline-variant: #d6dce6;
+      --md-error: #b3261e;
+      --md-backdrop: rgba(15, 23, 42, 0.58);
+      --md-shadow-hover: 0 12px 28px rgba(15, 23, 42, 0.14);
     }
 
     * {
@@ -65,10 +65,12 @@
 
     html, body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      transition: background var(--md-transition), color var(--md-transition);
+      min-height: 100vh;
+      font-family: "Plus Jakarta Sans", "Roboto", sans-serif;
+      background: var(--md-surface);
+      color: var(--md-on-surface);
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
     }
 
     body.modal-open {
@@ -76,47 +78,80 @@
       touch-action: none;
     }
 
-    .app-header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: color-mix(in srgb, var(--bg) 88%, transparent);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--outline);
-      padding: 14px 16px 12px;
+    .material-symbols-rounded {
+      font-family: "Material Symbols Rounded";
+      font-weight: normal;
+      font-style: normal;
+      font-size: 22px;
+      line-height: 1;
+      letter-spacing: normal;
+      text-transform: none;
+      display: inline-block;
+      white-space: nowrap;
+      word-wrap: normal;
+      direction: ltr;
+      -webkit-font-smoothing: antialiased;
+      font-variation-settings: "FILL" 0, "wght" 450, "GRAD" 0, "opsz" 24;
+      user-select: none;
     }
 
-    .header-top {
-      max-width: 1200px;
+    .material-symbols-rounded.filled {
+      font-variation-settings: "FILL" 1, "wght" 500, "GRAD" 0, "opsz" 24;
+    }
+
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: color-mix(in srgb, var(--md-surface-low) 88%, transparent);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--md-outline-variant);
+    }
+
+    .top-bar-inner {
+      max-width: 1280px;
       margin: 0 auto;
+      padding: 14px 16px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      flex-wrap: wrap;
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 12px;
+      min-width: 0;
     }
 
-    .brand-icon {
-      width: 44px;
-      height: 44px;
+    .brand-badge {
+      width: 42px;
+      height: 42px;
       border-radius: 14px;
-      background: var(--primary-container);
-      color: var(--on-primary-container);
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
       display: grid;
       place-items: center;
       flex-shrink: 0;
     }
 
-    .brand h1 { margin: 0; font-size: 1.25rem; line-height: 1.15; }
-    .brand p { margin: 2px 0 0; font-size: 0.85rem; color: var(--text-muted); }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.15;
+    }
 
-    .header-actions {
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.8rem;
+      color: var(--md-on-surface-variant);
+    }
+
+    .top-actions {
       display: flex;
       align-items: center;
       gap: 8px;
@@ -124,28 +159,30 @@
     }
 
     .pill, .btn, .chip, .icon-btn {
-      border: 1px solid var(--outline);
-      background: var(--surface-high);
-      color: var(--text);
       font: inherit;
+      border: 1px solid var(--md-outline-variant);
+      background: var(--md-surface-high);
+      color: var(--md-on-surface);
       cursor: pointer;
-      transition: transform 140ms ease, background var(--md-transition), border-color var(--md-transition);
+      transition: transform 0.16s ease, background-color 0.2s ease, border-color 0.2s ease;
     }
 
     .pill {
-      border-radius: var(--md-radius-pill);
-      padding: 8px 14px;
-      font-size: 0.88rem;
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-size: 0.82rem;
+      font-weight: 600;
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      color: var(--md-on-surface-variant);
       cursor: default;
     }
 
     .btn {
-      border-radius: var(--md-radius-pill);
+      border-radius: 999px;
       padding: 9px 16px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
@@ -153,210 +190,237 @@
     }
 
     .btn-primary {
-      background: var(--primary);
-      color: var(--on-primary);
+      background: var(--md-primary);
+      color: var(--md-on-primary);
       border-color: transparent;
+    }
+
+    .btn-danger {
+      color: var(--md-error);
+      border-color: color-mix(in srgb, var(--md-error) 35%, var(--md-outline-variant));
     }
 
     .icon-btn {
       width: 40px;
       height: 40px;
-      border-radius: var(--md-radius-pill);
+      border-radius: 999px;
       display: grid;
       place-items: center;
     }
 
-    .btn:active, .chip:active, .icon-btn:active { transform: scale(0.96); }
-
-    .controls {
-      max-width: 1200px;
-      margin: 12px auto 0;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    .btn:active, .chip:active, .icon-btn:active {
+      transform: scale(0.96);
     }
 
-    .search-box { position: relative; display: flex; align-items: center; }
+    .main-wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 22px 16px 96px;
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .search-box {
+      position: relative;
+      max-width: 680px;
+      display: flex;
+      align-items: center;
+      background: var(--md-surface-high);
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 0 14px;
+    }
+
+    .search-box:focus-within {
+      background: var(--md-surface-low);
+      border-color: var(--md-primary);
+    }
 
     .search-box input {
       width: 100%;
-      padding: 12px 42px;
-      border-radius: var(--md-radius-pill);
-      border: 1px solid var(--outline);
-      background: var(--surface);
-      color: var(--text);
+      border: 0;
+      background: transparent;
+      color: var(--md-on-surface);
       font: inherit;
+      font-size: 0.95rem;
+      padding: 12px 10px;
       outline: none;
     }
 
-    .search-box input:focus { border-color: var(--primary); }
-
-    .search-icon {
-      position: absolute;
-      left: 14px;
-      color: var(--text-muted);
-      pointer-events: none;
-      display: grid;
-    }
-
     .clear-btn {
-      position: absolute;
-      right: 8px;
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      display: grid;
+      display: none;
       place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 0;
+      background: var(--md-surface-highest);
+      color: var(--md-on-surface-variant);
       cursor: pointer;
     }
+
+    .clear-btn.visible { display: grid; }
 
     .chips {
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding-bottom: 2px;
+      padding-bottom: 4px;
       scrollbar-width: none;
     }
 
     .chips::-webkit-scrollbar { display: none; }
 
     .chip {
-      border-radius: var(--md-radius-pill);
-      padding: 7px 14px;
+      border-radius: 999px;
+      padding: 8px 15px;
       font-size: 0.86rem;
       white-space: nowrap;
+      flex-shrink: 0;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
+      color: var(--md-on-surface-variant);
     }
 
     .chip.active {
-      background: var(--primary-container);
-      color: var(--on-primary-container);
-      border-color: var(--primary);
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      border-color: transparent;
       font-weight: 600;
     }
 
-    .grid-wrap {
-      max-width: 1200px;
-      margin: 18px auto 48px;
-      padding: 0 16px;
+    .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 16px;
+      gap: 18px;
     }
 
     .flag-card {
-      background: var(--surface);
-      border: 1px solid var(--outline);
-      border-radius: var(--md-radius-card);
+      background: var(--md-surface-low);
+      border: 1px solid var(--md-outline-variant);
+      border-radius: 24px;
       padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
       cursor: pointer;
-      animation: cardIn 340ms cubic-bezier(0.2, 0, 0, 1) both;
-      transition: transform var(--md-transition), border-color var(--md-transition), box-shadow var(--md-transition);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
 
     .flag-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--primary);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
-    }
-
-    @keyframes cardIn {
-      from { opacity: 0; transform: translateY(10px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+      transform: translateY(-4px);
+      border-color: color-mix(in srgb, var(--md-primary) 45%, var(--md-outline-variant));
+      box-shadow: var(--md-shadow-hover);
     }
 
     .flag-stage {
       position: relative;
-      background: var(--surface-high);
-      border-radius: var(--md-radius-flag);
-      aspect-ratio: 16 / 10;
-      display: grid;
-      place-items: center;
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      border-radius: 16px;
+      background: var(--md-surface-container);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       overflow: hidden;
     }
 
     .flag-stage img {
-      width: 100%;
-      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
       object-fit: contain;
       display: block;
     }
 
-    .badge {
+    .flag-badge {
       position: absolute;
       top: 10px;
       right: 10px;
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      backdrop-filter: blur(6px);
-      padding: 4px 10px;
-      border-radius: var(--md-radius-pill);
-      font-size: 0.76rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
       font-weight: 700;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: color-mix(in srgb, var(--md-surface-low) 86%, transparent);
+      backdrop-filter: blur(8px);
+      color: var(--md-on-surface);
+      border: 1px solid var(--md-outline-variant);
     }
 
-    .badge-actual { background: var(--icon-actual-bg); color: var(--icon-actual-fg); }
-    .badge-pasado { background: var(--icon-pasado-bg); color: var(--icon-pasado-fg); }
-    .badge-imperios { background: var(--icon-imperios-bg); color: var(--icon-imperios-fg); }
-    .badge-territorios { background: var(--icon-territorios-bg); color: var(--icon-territorios-fg); }
+    .flag-badge .material-symbols-rounded { font-size: 15px; }
 
-    .flag-name { margin: 0; font-size: 1.08rem; font-weight: 700; }
+    .flag-title {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
 
-    .flag-meta {
+    .meta-line {
       display: flex;
-      flex-direction: column;
-      gap: 7px;
-      font-size: 0.88rem;
-      color: var(--text-muted);
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--md-on-surface-variant);
+      margin-top: 6px;
     }
 
-    .meta-row { display: flex; align-items: center; gap: 9px; }
-
-    .meta-icon {
-      width: 28px;
-      height: 28px;
-      border-radius: 9px;
-      display: grid;
-      place-items: center;
+    .meta-line .material-symbols-rounded {
+      font-size: 18px;
+      color: var(--md-primary);
       flex-shrink: 0;
     }
 
-    .meta-icon-city { background: var(--icon-territorios-bg); color: var(--icon-territorios-fg); }
-    .meta-icon-year { background: var(--icon-pasado-bg); color: var(--icon-pasado-fg); }
-    .meta-icon-cat { background: var(--icon-actual-bg); color: var(--icon-actual-fg); }
-    .meta-icon-file { background: var(--icon-imperios-bg); color: var(--icon-imperios-fg); }
+    .meta-line.year .material-symbols-rounded {
+      color: var(--md-on-tertiary-container);
+    }
 
-    .fallback-box {
-      width: 100%;
-      height: 100%;
-      background: var(--surface-variant);
-      color: var(--text-muted);
+    .fallback-msg {
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
       gap: 6px;
+      color: var(--md-on-surface-variant);
       font-size: 0.82rem;
       text-align: center;
-      padding: 8px;
+      padding: 12px;
     }
 
-    .modal-backdrop {
+    .fab {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 25;
+      height: 54px;
+      padding: 0 20px;
+      border-radius: 18px;
+      border: 0;
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      font: inherit;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
+      cursor: pointer;
+    }
+
+    .modal-overlay {
       position: fixed;
       inset: 0;
       z-index: 50;
-      background: var(--backdrop);
-      backdrop-filter: blur(6px);
+      background: var(--md-backdrop);
+      backdrop-filter: blur(8px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -364,74 +428,155 @@
       overscroll-behavior: contain;
     }
 
-    .modal-backdrop.open { display: flex; }
+    .modal-overlay.open { display: flex; }
 
-    .modal {
+    .modal-dialog {
       width: 100%;
-      max-width: 480px;
-      background: var(--surface);
-      border: 1px solid var(--outline);
-      border-radius: 24px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+      max-width: 560px;
       max-height: 90vh;
       overflow-y: auto;
       overscroll-behavior: contain;
+      background: var(--md-surface-low);
+      border: 1px solid var(--md-outline-variant);
+      border-radius: 28px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
 
-    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .modal-head h2 { margin: 0; font-size: 1.18rem; }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
 
-    .modal-flag {
+    .modal-header h2 {
+      margin: 0;
+      font-size: 1.28rem;
+    }
+
+    .modal-stage {
       width: 100%;
       aspect-ratio: 16 / 10;
-      border-radius: var(--md-radius-flag);
+      border-radius: 18px;
+      background: var(--md-surface-container);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       overflow: hidden;
-      background: var(--surface-high);
+      padding: 10px;
+    }
+
+    .modal-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .detail-grid {
       display: grid;
-      place-items: center;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
     }
 
-    .modal-flag img { width: 100%; height: 100%; object-fit: contain; }
+    .detail-box {
+      background: var(--md-surface-container);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
 
-    .field { display: flex; flex-direction: column; gap: 6px; font-size: 0.9rem; }
+    .detail-box small {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--md-on-surface-variant);
+      font-weight: 700;
+    }
 
-    .field input, .field select {
-      padding: 11px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--outline);
-      background: var(--surface-high);
-      color: var(--text);
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .field input, .field select, .field textarea {
       font: inherit;
+      font-weight: 400;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--md-outline-variant);
+      background: var(--md-surface-container);
+      color: var(--md-on-surface);
     }
 
-    .modal-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
-    .modal-actions-right { display: flex; gap: 8px; }
-
-    .hint {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      line-height: 1.35;
+    .modal-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    .empty {
-      grid-column: 1 / -1;
+    .modal-footer-right {
+      display: flex;
+      gap: 8px;
+    }
+
+    .empty-state {
+      display: none;
+      flex-direction: column;
+      align-items: center;
       text-align: center;
-      padding: 48px 16px;
-      color: var(--text-muted);
+      padding: 64px 16px;
+      gap: 12px;
+      color: var(--md-on-surface-variant);
+    }
+
+    .empty-state.visible { display: flex; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 20px);
+      z-index: 70;
+      background: var(--md-on-surface);
+      color: var(--md-surface);
+      padding: 11px 18px;
+      border-radius: 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (min-width: 640px) {
+      .fab { display: none; }
     }
   </style>
 </head>
 <body>
-  <header class="app-header">
-    <div class="header-top">
+  <header class="top-bar">
+    <div class="top-bar-inner">
       <div class="brand">
-        <div class="brand-icon" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M5 3h2v18H5V3zm4 1h10.5l-2.2 4.5L19.5 13H9V4z"/>
-          </svg>
+        <div class="brand-badge">
+          <span class="material-symbols-rounded filled">flag</span>
         </div>
         <div>
           <h1>VexiloM3</h1>
@@ -439,143 +584,229 @@
         </div>
       </div>
 
-      <div class="header-actions">
-        <span class="pill" id="countPill">0 banderas</span>
-        <button class="btn btn-primary" id="openAddBtn" type="button">+ Añadir</button>
-        <button class="icon-btn" id="themeBtn" type="button" title="Cambiar tema" aria-label="Cambiar tema">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="4"/>
-            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <div class="controls">
-      <div class="search-box">
-        <span class="search-icon" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
-          </svg>
+      <div class="top-actions">
+        <span class="pill">
+          <span class="material-symbols-rounded" style="font-size:17px">library_books</span>
+          <span id="totalCountText">0 banderas</span>
         </span>
-        <input id="searchInput" type="search" placeholder="Buscar por país, capital, imperio o año..." autocomplete="off" />
-        <button class="clear-btn" id="clearSearchBtn" type="button" aria-label="Limpiar búsqueda">✕</button>
-      </div>
-
-      <div class="chips" id="categoryChips">
-        <button class="chip active" data-cat="todos" type="button">Todos</button>
-        <button class="chip" data-cat="actual" type="button">Países Actuales</button>
-        <button class="chip" data-cat="pasado" type="button">Estados del Pasado</button>
-        <button class="chip" data-cat="imperios" type="button">Imperios</button>
-        <button class="chip" data-cat="territorios" type="button">Territorios</button>
+        <button class="btn btn-primary" id="openAddModalTop" type="button">
+          <span class="material-symbols-rounded" style="font-size:19px">add</span>
+          <span>Añadir</span>
+        </button>
+        <button class="icon-btn" id="themeToggleBtn" type="button" aria-label="Cambiar tema">
+          <span class="material-symbols-rounded" id="themeIcon">light_mode</span>
+        </button>
       </div>
     </div>
   </header>
 
-  <main class="grid-wrap" id="flagsGrid"></main>
-
-  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true">
-    <div class="modal">
-      <div class="modal-head">
-        <h2 id="detailTitle">Bandera</h2>
-        <button class="icon-btn" id="closeDetailBtn" type="button" aria-label="Cerrar">✕</button>
+  <main class="main-wrap">
+    <section class="controls">
+      <div class="search-box">
+        <span class="material-symbols-rounded" style="color:var(--md-on-surface-variant)">search</span>
+        <input id="searchInput" type="search" placeholder="Buscar por país, capital, imperio o año..." autocomplete="off" />
+        <button class="clear-btn" id="clearSearchBtn" type="button" aria-label="Limpiar búsqueda">
+          <span class="material-symbols-rounded" style="font-size:17px">close</span>
+        </button>
       </div>
-      <div class="modal-flag" id="detailFlagBox"></div>
-      <div class="flag-meta" id="detailMeta"></div>
+
+      <div class="chips" id="filterChipsContainer">
+        <button class="chip active" data-filter="Todos" type="button">
+          <span class="material-symbols-rounded" style="font-size:18px">public</span>
+          Todos
+        </button>
+        <button class="chip" data-filter="Actual" type="button">
+          <span class="material-symbols-rounded" style="font-size:18px">verified</span>
+          Países Actuales
+        </button>
+        <button class="chip" data-filter="Pasado" type="button">
+          <span class="material-symbols-rounded" style="font-size:18px">history_edu</span>
+          Estados del Pasado
+        </button>
+        <button class="chip" data-filter="Imperio" type="button">
+          <span class="material-symbols-rounded" style="font-size:18px">crown</span>
+          Imperios
+        </button>
+        <button class="chip" data-filter="Territorio" type="button">
+          <span class="material-symbols-rounded" style="font-size:18px">location_on</span>
+          Territorios
+        </button>
+      </div>
+    </section>
+
+    <section class="grid" id="flagsGrid"></section>
+
+    <section class="empty-state" id="emptyState">
+      <span class="material-symbols-rounded" style="font-size:44px">travel_explore</span>
+      <h2 style="margin:0;color:var(--md-on-surface)">No se encontraron banderas</h2>
+      <p style="margin:0">Prueba con otro término o restablece los filtros.</p>
+      <button class="btn" id="resetFiltersBtn" type="button">
+        <span class="material-symbols-rounded" style="font-size:18px">restart_alt</span>
+        Mostrar todas
+      </button>
+    </section>
+  </main>
+
+  <button class="fab" id="fabAddFlag" type="button">
+    <span class="material-symbols-rounded">add</span>
+    <span>Añadir</span>
+  </button>
+
+  <div class="modal-overlay" id="detailModal" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <span class="pill" id="modalCategoryChip">Categoría</span>
+        <div style="display:flex;gap:8px">
+          <button class="icon-btn btn-danger" id="modalDeleteCustomBtn" type="button" style="display:none" title="Eliminar">
+            <span class="material-symbols-rounded">delete</span>
+          </button>
+          <button class="icon-btn" id="closeDetailModalBtn" type="button" aria-label="Cerrar">
+            <span class="material-symbols-rounded">close</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-stage" id="modalStage"></div>
+      <h2 id="modalFlagName" style="margin:0;font-size:1.45rem"></h2>
+
+      <div class="detail-grid">
+        <div class="detail-box">
+          <span class="material-symbols-rounded" style="color:var(--md-primary)">location_city</span>
+          <div><small>Capital</small><strong id="modalCapital"></strong></div>
+        </div>
+        <div class="detail-box">
+          <span class="material-symbols-rounded" style="color:var(--md-on-tertiary-container)">calendar_month</span>
+          <div><small>Año / Periodo</small><strong id="modalYear"></strong></div>
+        </div>
+      </div>
+
+      <div class="detail-box" style="align-items:flex-start">
+        <span class="material-symbols-rounded" style="color:var(--md-on-surface-variant)">info</span>
+        <div><small>Archivo / Reseña</small><span id="modalDescription"></span></div>
+      </div>
     </div>
   </div>
 
-  <div class="modal-backdrop" id="addModal" role="dialog" aria-modal="true">
-    <form class="modal" id="addForm">
-      <div class="modal-head">
-        <h2>Añadir bandera</h2>
-        <button class="icon-btn" id="closeAddBtn" type="button" aria-label="Cerrar">✕</button>
+  <div class="modal-overlay" id="addModal" role="dialog" aria-modal="true">
+    <form class="modal-dialog" id="addFlagForm">
+      <div class="modal-header">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="material-symbols-rounded" style="color:var(--md-primary)">add_circle</span>
+          <h2>Añadir nueva bandera</h2>
+        </div>
+        <button class="icon-btn" id="closeAddModalBtn" type="button" aria-label="Cerrar">
+          <span class="material-symbols-rounded">close</span>
+        </button>
       </div>
-      <p class="hint">
-        Se guarda en tu navegador (localStorage). Si quieres que aparezca para todos en GitHub Pages, exporta el JSON y agrégalo a <code>FLAGS_DATA</code>.
-      </p>
+
       <label class="field">
-        Nombre
-        <input name="name" required placeholder="Ej. Gran Colombia" />
+        Nombre *
+        <input id="inputNombre" required placeholder="Ej. Imperio Bizantino" />
       </label>
       <label class="field">
-        Capital
-        <input name="capital" required placeholder="Ej. Bogotá" />
+        Ruta o URL de la bandera *
+        <input id="inputBandera" required placeholder="Ej. Banderas/Flag of Cospaia.svg" />
       </label>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px">
+        <label class="field">
+          Capital *
+          <input id="inputCapital" required placeholder="Ej. Constantinopla" />
+        </label>
+        <label class="field">
+          Año / Periodo *
+          <input id="inputAnio" required placeholder="Ej. 330 – 1453" />
+        </label>
+      </div>
       <label class="field">
-        Año de creación / periodo
-        <input name="year" required placeholder="Ej. 1819 - 1831" />
-      </label>
-      <label class="field">
-        Categoría
-        <select name="category">
-          <option value="actual">Países Actuales</option>
-          <option value="pasado">Estados del Pasado</option>
-          <option value="imperios">Imperios</option>
-          <option value="territorios">Territorios</option>
+        Categoría *
+        <select id="inputCategoria">
+          <option value="Actual">Actual</option>
+          <option value="Pasado">Pasado</option>
+          <option value="Imperio">Imperio</option>
+          <option value="Territorio">Territorio</option>
         </select>
       </label>
       <label class="field">
-        Ruta o URL de imagen
-        <input name="image" required placeholder="Ej. Banderas/Flag of Gran Colombia.svg" />
+        Descripción histórica
+        <textarea id="inputDescripcion" rows="3" placeholder="Opcional..."></textarea>
       </label>
-      <div class="modal-actions">
-        <button class="btn" id="exportCustomBtn" type="button">Exportar JSON</button>
-        <div class="modal-actions-right">
+
+      <div class="modal-footer">
+        <button class="btn" id="exportCustomBtn" type="button">
+          <span class="material-symbols-rounded" style="font-size:18px">data_object</span>
+          <span>Exportar JSON</span>
+        </button>
+        <div class="modal-footer-right">
           <button class="btn" id="cancelAddBtn" type="button">Cancelar</button>
-          <button class="btn btn-primary" type="submit">Guardar</button>
+          <button class="btn btn-primary" type="submit">
+            <span class="material-symbols-rounded" style="font-size:18px">save</span>
+            <span>Guardar</span>
+          </button>
         </div>
       </div>
     </form>
   </div>
 
+  <div class="toast" id="toast"></div>
+
   <script>
-    const CATEGORY_META = {
-      actual: { label: "Actual", badgeClass: "badge-actual" },
-      pasado: { label: "Pasado", badgeClass: "badge-pasado" },
-      imperios: { label: "Imperio", badgeClass: "badge-imperios" },
-      territorios: { label: "Territorio", badgeClass: "badge-territorios" }
-    };
-
-    const ICONS = {
-      city: `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>`,
-      year: `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2h2v2h6V2h2v2h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2V2zm12 8H5v10h14V10z"/></svg>`,
-      cat: `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h7v7H4V4zm9 0h7v7h-7V4zM4 13h7v7H4v-7zm9 0h7v7h-7v-7z"/></svg>`,
-      file: `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 2v5h5"/></svg>`
-    };
-
     const FLAGS_DATA = [
-      { name: "Colombia", capital: "Bogotá", year: "1810 (Bandera: 1861)", category: "actual", image: "https://flagcdn.com/w640/co.png" },
-      { name: "Japón", capital: "Tokio", year: "1999", category: "actual", image: "https://flagcdn.com/w640/jp.png" },
-      { name: "Canadá", capital: "Ottawa", year: "1867 (Bandera: 1965)", category: "actual", image: "https://flagcdn.com/w640/ca.png" },
-      { name: "Finlandia", capital: "Helsinki", year: "1917", category: "actual", image: "https://flagcdn.com/w640/fi.png" },
-      { name: "Gran Colombia", capital: "Bogotá", year: "1819 - 1831", category: "pasado", image: "Banderas/Flag of Gran Colombia.svg" },
-      { name: "Zaire", capital: "Kinsasa", year: "1971 - 1997", category: "pasado", image: "Banderas/Flag of Zaire (1971–1997).svg" },
-      { name: "Vietnam del Sur", capital: "Saigón", year: "1955 - 1975", category: "pasado", image: "Banderas/Flag of South Vietnam.svg" },
-      { name: "República de Cospaia", capital: "Cospaia", year: "1440 - 1826", category: "pasado", image: "Banderas/Flag of Cospaia.svg" },
-      { name: "Reino de Champasak", capital: "Champasak", year: "1713 - 1947", category: "pasado", image: "Banderas/Flag of the Kingdom of Champasak.svg" },
-      { name: "Imperio Romano", capital: "Roma", year: "27 a.C. - 476 d.C.", category: "imperios", image: "Banderas/Archivo_Flag of the Roman Empire.svg" },
-      { name: "Imperio Austriaco / Habsburgo", capital: "Viena", year: "1804 - 1867", category: "imperios", image: "Banderas/Flag of the Habsburg Monarchy.svg" },
-      { name: "Imperio Español (Cruz de Borgoña)", capital: "Madrid", year: "1506 - 1701", category: "imperios", image: "Banderas/Flag of Cross of Burgundy.svg" }
+      { nombre: "Colombia", bandera: "https://flagcdn.com/w640/co.png", capital: "Bogotá", anio: "1810 (Bandera: 1861)", categoria: "Actual", descripcion: "República sudamericana con tricolor amarillo, azul y rojo." },
+      { nombre: "Japón", bandera: "https://flagcdn.com/w640/jp.png", capital: "Tokio", anio: "660 a. C. (Actual: 1999)", categoria: "Actual", descripcion: "Nisshōki o Hinomaru sobre fondo blanco." },
+      { nombre: "Finlandia", bandera: "https://flagcdn.com/w640/fi.png", capital: "Helsinki", anio: "1917 (Bandera: 1918)", categoria: "Actual", descripcion: "Cruz nórdica azul sobre fondo blanco." },
+      { nombre: "Canadá", bandera: "https://flagcdn.com/w640/ca.png", capital: "Ottawa", anio: "1867 (Bandera: 1965)", categoria: "Actual", descripcion: "Hoja de arce roja de once puntas." },
+      { nombre: "Gran Colombia", bandera: "Banderas/Flag of Gran Colombia.svg", capital: "Bogotá", anio: "1819 – 1831", categoria: "Pasado", descripcion: "Archivo: Banderas/Flag of Gran Colombia.svg" },
+      { nombre: "Zaire", bandera: "Banderas/Flag of Zaire (1971–1997).svg", capital: "Kinsasa", anio: "1971 – 1997", categoria: "Pasado", descripcion: "Archivo: Banderas/Flag of Zaire (1971–1997).svg" },
+      { nombre: "Vietnam del Sur", bandera: "Banderas/Flag of South Vietnam.svg", capital: "Saigón", anio: "1955 – 1975", categoria: "Pasado", descripcion: "Archivo: Banderas/Flag of South Vietnam.svg" },
+      { nombre: "República de Cospaia", bandera: "Banderas/Flag of Cospaia.svg", capital: "Cospaia", anio: "1440 – 1826", categoria: "Pasado", descripcion: "Archivo: Banderas/Flag of Cospaia.svg" },
+      { nombre: "Reino de Champasak", bandera: "Banderas/Flag of the Kingdom of Champasak.svg", capital: "Champasak", anio: "1713 – 1946", categoria: "Pasado", descripcion: "Archivo: Banderas/Flag of the Kingdom of Champasak.svg" },
+      { nombre: "Imperio Romano", bandera: "Banderas/Archivo_Flag of the Roman Empire.svg", capital: "Roma", anio: "27 a. C. – 476 d. C.", categoria: "Imperio", descripcion: "Archivo: Banderas/Archivo_Flag of the Roman Empire.svg" },
+      { nombre: "Imperio Austriaco", bandera: "Banderas/Flag of the Habsburg Monarchy.svg", capital: "Viena", anio: "1804 – 1867", categoria: "Imperio", descripcion: "Archivo: Banderas/Flag of the Habsburg Monarchy.svg" },
+      { nombre: "Imperio Español", bandera: "Banderas/Flag of Cross of Burgundy.svg", capital: "Madrid", anio: "1492 – 1898", categoria: "Imperio", descripcion: "Archivo: Banderas/Flag of Cross of Burgundy.svg" }
     ];
 
-    const STORAGE_CUSTOM_KEY = "vexilom3_custom_flags_v1";
-    const STORAGE_THEME_KEY = "vexilom3_theme_v1";
+    const STORAGE_KEY_CUSTOM = "vexilom3_custom_flags_v1";
+    const STORAGE_KEY_THEME = "vexilom3_theme_v1";
 
-    let customFlags = JSON.parse(localStorage.getItem(STORAGE_CUSTOM_KEY) || "[]");
-    let activeCategory = "todos";
+    let customFlags = JSON.parse(localStorage.getItem(STORAGE_KEY_CUSTOM) || "[]");
+    let currentFilter = "Todos";
     let searchQuery = "";
+    let activeModalFlag = null;
     let scrollYBeforeModal = 0;
 
-    function syncBodyScrollLock() {
-      const anyOpen = document.querySelector(".modal-backdrop.open");
-      if (anyOpen && !document.body.classList.contains("modal-open")) {
-        scrollYBeforeModal = window.scrollY || window.pageYOffset || 0;
-        document.body.style.top = `-${scrollYBeforeModal}px`;
+    function resolveFlagSrc(path) {
+      if (!path) return "";
+      if (/^(https?:|data:|blob:)/i.test(path)) return path;
+      return encodeURI(path);
+    }
+
+    function getCategoryMeta(cat) {
+      const map = {
+        Actual: { icon: "verified", label: "Actual" },
+        Pasado: { icon: "history_edu", label: "Pasado" },
+        Imperio: { icon: "crown", label: "Imperio" },
+        Territorio: { icon: "location_on", label: "Territorio" }
+      };
+      return map[cat] || { icon: "flag", label: cat };
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    function syncScrollLock() {
+      const openModal = document.querySelector(".modal-overlay.open");
+      if (openModal && !document.body.classList.contains("modal-open")) {
+        scrollYBeforeModal = window.scrollY || 0;
         document.body.style.position = "fixed";
+        document.body.style.top = `-${scrollYBeforeModal}px`;
         document.body.style.width = "100%";
         document.body.classList.add("modal-open");
-      } else if (!anyOpen && document.body.classList.contains("modal-open")) {
+      } else if (!openModal && document.body.classList.contains("modal-open")) {
         document.body.classList.remove("modal-open");
         document.body.style.position = "";
         document.body.style.top = "";
@@ -584,218 +815,211 @@
       }
     }
 
-    function openModal(el) {
-      el.classList.add("open");
-      syncBodyScrollLock();
-    }
-
-    function closeModal(el) {
-      el.classList.remove("open");
-      syncBodyScrollLock();
-    }
-
-    function resolveFlagSrc(path) {
-      if (!path) return "";
-      if (/^(https?:|data:|blob:)/i.test(path)) return path;
-      return encodeURI(path);
-    }
-
-    function createFlagImage(flag, className = "") {
+    function buildFlagElement(flag) {
       const img = document.createElement("img");
-      if (className) img.className = className;
-      img.alt = `Bandera de ${flag.name}`;
+      img.alt = `Bandera de ${flag.nombre}`;
       img.loading = "lazy";
       img.referrerPolicy = "no-referrer";
-      img.src = resolveFlagSrc(flag.image);
-
+      img.src = resolveFlagSrc(flag.bandera);
       img.addEventListener("error", () => {
         const box = document.createElement("div");
-        box.className = "fallback-box";
-        box.innerHTML = `<strong>Imagen no disponible</strong><span>Revisa la ruta en Banderas/</span>`;
+        box.className = "fallback-msg";
+        box.innerHTML = `<span class="material-symbols-rounded">broken_image</span><span>Imagen no disponible</span>`;
         img.replaceWith(box);
       }, { once: true });
-
       return img;
     }
 
-    function makeMetaRow(iconKey, iconClass, label, value) {
-      const row = document.createElement("div");
-      row.className = "meta-row";
-
-      const iconWrap = document.createElement("span");
-      iconWrap.className = `meta-icon ${iconClass}`;
-      iconWrap.setAttribute("aria-hidden", "true");
-      iconWrap.innerHTML = ICONS[iconKey];
-
-      const text = document.createElement("span");
-      text.innerHTML = `<strong>${label}:</strong> ${value}`;
-
-      row.append(iconWrap, text);
-      return row;
-    }
-
-    function getAllFlags() {
-      return [...FLAGS_DATA, ...customFlags];
-    }
-
-    function renderGrid() {
+    function renderFlags() {
       const grid = document.getElementById("flagsGrid");
+      const emptyState = document.getElementById("emptyState");
       const q = searchQuery.trim().toLowerCase();
+      const all = [...customFlags, ...FLAGS_DATA];
 
-      const filtered = getAllFlags().filter((item) => {
-        const catInfo = CATEGORY_META[item.category] || { label: item.category };
-        const matchCat = activeCategory === "todos" || item.category === activeCategory;
+      const filtered = all.filter((item) => {
+        const matchCat = currentFilter === "Todos" || item.categoria === currentFilter;
         const matchText =
           !q ||
-          item.name.toLowerCase().includes(q) ||
+          item.nombre.toLowerCase().includes(q) ||
           item.capital.toLowerCase().includes(q) ||
-          item.year.toLowerCase().includes(q) ||
-          catInfo.label.toLowerCase().includes(q);
+          item.anio.toLowerCase().includes(q) ||
+          item.categoria.toLowerCase().includes(q);
         return matchCat && matchText;
       });
 
-      document.getElementById("countPill").textContent =
+      document.getElementById("totalCountText").textContent =
         `${filtered.length} ${filtered.length === 1 ? "bandera" : "banderas"}`;
 
       grid.innerHTML = "";
-      if (!filtered.length) {
-        grid.innerHTML = `<div class="empty">No se encontraron banderas con ese filtro.</div>`;
-        return;
-      }
+      emptyState.classList.toggle("visible", filtered.length === 0);
 
-      filtered.forEach((flag, idx) => {
-        const catInfo = CATEGORY_META[flag.category] || {
-          label: flag.category,
-          badgeClass: "badge-territorios"
-        };
-
+      filtered.forEach((flag) => {
+        const meta = getCategoryMeta(flag.categoria);
         const card = document.createElement("article");
         card.className = "flag-card";
-        card.style.animationDelay = `${Math.min(idx * 25, 240)}ms`;
 
         const stage = document.createElement("div");
         stage.className = "flag-stage";
-        stage.appendChild(createFlagImage(flag));
+        stage.appendChild(buildFlagElement(flag));
 
         const badge = document.createElement("span");
-        badge.className = `badge ${catInfo.badgeClass}`;
-        badge.innerHTML = `${ICONS.cat}<span>${catInfo.label}</span>`;
+        badge.className = "flag-badge";
+        badge.innerHTML = `<span class="material-symbols-rounded">${meta.icon}</span><span>${meta.label}</span>`;
         stage.appendChild(badge);
 
-        const title = document.createElement("h2");
-        title.className = "flag-name";
-        title.textContent = flag.name;
+        const body = document.createElement("div");
+        body.innerHTML = `
+          <h3 class="flag-title">${flag.nombre}</h3>
+          <div class="meta-line">
+            <span class="material-symbols-rounded">location_city</span>
+            <span><strong>Capital:</strong> ${flag.capital}</span>
+          </div>
+          <div class="meta-line year">
+            <span class="material-symbols-rounded">calendar_month</span>
+            <span><strong>Año:</strong> ${flag.anio}</span>
+          </div>
+        `;
 
-        const meta = document.createElement("div");
-        meta.className = "flag-meta";
-        meta.append(
-          makeMetaRow("city", "meta-icon-city", "Capital", flag.capital),
-          makeMetaRow("year", "meta-icon-year", "Año", flag.year)
-        );
-
-        card.append(stage, title, meta);
-        card.addEventListener("click", () => openDetail(flag));
+        card.append(stage, body);
+        card.addEventListener("click", () => openDetailModal(flag));
         grid.appendChild(card);
       });
     }
 
-    function openDetail(flag) {
-      const catInfo = CATEGORY_META[flag.category] || { label: flag.category };
-      document.getElementById("detailTitle").textContent = flag.name;
-      const box = document.getElementById("detailFlagBox");
-      box.innerHTML = "";
-      box.appendChild(createFlagImage(flag));
+    const detailModal = document.getElementById("detailModal");
+    const addModal = document.getElementById("addModal");
+    const deleteBtn = document.getElementById("modalDeleteCustomBtn");
 
-      const meta = document.getElementById("detailMeta");
-      meta.innerHTML = "";
-      meta.append(
-        makeMetaRow("cat", "meta-icon-cat", "Categoría", catInfo.label),
-        makeMetaRow("city", "meta-icon-city", "Capital", flag.capital),
-        makeMetaRow("year", "meta-icon-year", "Año", flag.year),
-        makeMetaRow("file", "meta-icon-file", "Archivo", flag.image)
-      );
-      openModal(document.getElementById("detailModal"));
+    function openDetailModal(flag) {
+      activeModalFlag = flag;
+      const meta = getCategoryMeta(flag.categoria);
+      document.getElementById("modalCategoryChip").innerHTML =
+        `<span class="material-symbols-rounded" style="font-size:16px">${meta.icon}</span><span>${meta.label}</span>`;
+      document.getElementById("modalFlagName").textContent = flag.nombre;
+      document.getElementById("modalCapital").textContent = flag.capital;
+      document.getElementById("modalYear").textContent = flag.anio;
+      document.getElementById("modalDescription").textContent = flag.descripcion || flag.bandera;
+
+      const stage = document.getElementById("modalStage");
+      stage.innerHTML = "";
+      stage.appendChild(buildFlagElement(flag));
+
+      deleteBtn.style.display = flag.isCustom ? "grid" : "none";
+      detailModal.classList.add("open");
+      syncScrollLock();
     }
 
-    function applyTheme(theme) {
-      document.documentElement.setAttribute("data-theme", theme);
-      localStorage.setItem(STORAGE_THEME_KEY, theme);
+    function closeDetailModal() {
+      detailModal.classList.remove("open");
+      activeModalFlag = null;
+      syncScrollLock();
     }
 
-    document.getElementById("themeBtn").addEventListener("click", () => {
-      const current = document.documentElement.getAttribute("data-theme") || "dark";
-      applyTheme(current === "dark" ? "light" : "dark");
+    function openAddModal() {
+      document.getElementById("addFlagForm").reset();
+      addModal.classList.add("open");
+      syncScrollLock();
+    }
+
+    function closeAddModal() {
+      addModal.classList.remove("open");
+      syncScrollLock();
+    }
+
+    document.getElementById("closeDetailModalBtn").addEventListener("click", closeDetailModal);
+    detailModal.addEventListener("click", (e) => { if (e.target === detailModal) closeDetailModal(); });
+    deleteBtn.addEventListener("click", () => {
+      if (!activeModalFlag?.isCustom) return;
+      customFlags = customFlags.filter((f) => f.id !== activeModalFlag.id);
+      localStorage.setItem(STORAGE_KEY_CUSTOM, JSON.stringify(customFlags));
+      closeDetailModal();
+      renderFlags();
+      showToast("Bandera personalizada eliminada");
+    });
+
+    document.getElementById("openAddModalTop").addEventListener("click", openAddModal);
+    document.getElementById("fabAddFlag").addEventListener("click", openAddModal);
+    document.getElementById("closeAddModalBtn").addEventListener("click", closeAddModal);
+    document.getElementById("cancelAddBtn").addEventListener("click", closeAddModal);
+    addModal.addEventListener("click", (e) => { if (e.target === addModal) closeAddModal(); });
+
+    document.getElementById("addFlagForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const newFlag = {
+        id: `custom_${Date.now()}`,
+        isCustom: true,
+        nombre: document.getElementById("inputNombre").value.trim(),
+        bandera: document.getElementById("inputBandera").value.trim(),
+        capital: document.getElementById("inputCapital").value.trim(),
+        anio: document.getElementById("inputAnio").value.trim(),
+        categoria: document.getElementById("inputCategoria").value,
+        descripcion: document.getElementById("inputDescripcion").value.trim() || "Bandera añadida por el usuario."
+      };
+      customFlags.unshift(newFlag);
+      localStorage.setItem(STORAGE_KEY_CUSTOM, JSON.stringify(customFlags));
+      closeAddModal();
+      renderFlags();
+      showToast(`"${newFlag.nombre}" guardada en este navegador`);
+    });
+
+    document.getElementById("exportCustomBtn").addEventListener("click", async () => {
+      const json = JSON.stringify(customFlags, null, 2);
+      try {
+        await navigator.clipboard.writeText(json);
+        showToast("JSON copiado al portapapeles");
+      } catch {
+        prompt("Copia este JSON:", json);
+      }
+    });
+
+    document.getElementById("filterChipsContainer").addEventListener("click", (e) => {
+      const chip = e.target.closest(".chip");
+      if (!chip) return;
+      currentFilter = chip.dataset.filter;
+      document.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c === chip));
+      renderFlags();
     });
 
     const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
     searchInput.addEventListener("input", (e) => {
       searchQuery = e.target.value;
-      renderGrid();
+      clearSearchBtn.classList.toggle("visible", Boolean(searchQuery));
+      renderFlags();
     });
-
-    document.getElementById("clearSearchBtn").addEventListener("click", () => {
+    clearSearchBtn.addEventListener("click", () => {
       searchInput.value = "";
       searchQuery = "";
-      renderGrid();
+      clearSearchBtn.classList.remove("visible");
+      renderFlags();
+    });
+    document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+      currentFilter = "Todos";
+      searchQuery = "";
+      searchInput.value = "";
+      clearSearchBtn.classList.remove("visible");
+      document.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c.dataset.filter === "Todos"));
+      renderFlags();
     });
 
-    document.getElementById("categoryChips").addEventListener("click", (e) => {
-      const chip = e.target.closest(".chip");
-      if (!chip) return;
-      activeCategory = chip.dataset.cat;
-      document.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c === chip));
-      renderGrid();
-    });
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      document.getElementById("themeIcon").textContent = theme === "dark" ? "light_mode" : "dark_mode";
+      localStorage.setItem(STORAGE_KEY_THEME, theme);
+    }
 
-    const detailModal = document.getElementById("detailModal");
-    document.getElementById("closeDetailBtn").addEventListener("click", () => closeModal(detailModal));
-    detailModal.addEventListener("click", (e) => {
-      if (e.target === detailModal) closeModal(detailModal);
-    });
-
-    const addModal = document.getElementById("addModal");
-    const addForm = document.getElementById("addForm");
-    document.getElementById("openAddBtn").addEventListener("click", () => openModal(addModal));
-    document.getElementById("closeAddBtn").addEventListener("click", () => closeModal(addModal));
-    document.getElementById("cancelAddBtn").addEventListener("click", () => closeModal(addModal));
-    addModal.addEventListener("click", (e) => {
-      if (e.target === addModal) closeModal(addModal);
+    document.getElementById("themeToggleBtn").addEventListener("click", () => {
+      applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
     });
 
     document.addEventListener("keydown", (e) => {
       if (e.key !== "Escape") return;
-      const openBackdrop = document.querySelector(".modal-backdrop.open");
-      if (openBackdrop) closeModal(openBackdrop);
+      if (detailModal.classList.contains("open")) closeDetailModal();
+      if (addModal.classList.contains("open")) closeAddModal();
     });
 
-    document.getElementById("exportCustomBtn").addEventListener("click", async () => {
-      const payload = JSON.stringify(customFlags, null, 2);
-      try {
-        await navigator.clipboard.writeText(payload);
-        alert("JSON de tus banderas personalizadas copiado al portapapeles.");
-      } catch {
-        prompt("Copia este JSON para pegarlo en FLAGS_DATA:", payload);
-      }
-    });
-
-    addForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const data = Object.fromEntries(new FormData(addForm).entries());
-      customFlags.push({
-        name: data.name.trim(),
-        capital: data.capital.trim(),
-        year: data.year.trim(),
-        category: data.category,
-        image: data.image.trim()
-      });
-      localStorage.setItem(STORAGE_CUSTOM_KEY, JSON.stringify(customFlags));
-      addForm.reset();
-      closeModal(addModal);
-      renderGrid();
-    });
-
-    applyTheme(localStorage.getItem(STORAGE_THEME_KEY) || "dark");
-    renderGrid();
+    applyTheme(localStorage.getItem(STORAGE_KEY_THEME) || "dark");
+    renderFlags();
   </script>
 </body>
 </html>

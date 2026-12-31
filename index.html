@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VexiloM3 - Enciclopedia de Banderas</title>
   <style>
-    /* =====================================================================
-       Variables de diseño Material Design 3 (CSS 100% nativo, sin CDNs)
-       ===================================================================== */
     :root {
       --md-radius-card: 20px;
       --md-radius-flag: 14px;
@@ -15,7 +12,6 @@
       --md-transition: 220ms cubic-bezier(0.2, 0, 0, 1);
     }
 
-    /* Tema oscuro por defecto */
     [data-theme="dark"] {
       --bg: #0f1318;
       --surface: #171c23;
@@ -29,9 +25,16 @@
       --primary-container: #1b3a6b;
       --on-primary-container: #d8e6ff;
       --backdrop: rgba(4, 7, 12, 0.72);
+      --icon-actual-bg: #16382b;
+      --icon-actual-fg: #6ee7b7;
+      --icon-pasado-bg: #3a2b14;
+      --icon-pasado-fg: #fbbf24;
+      --icon-imperios-bg: #3b1929;
+      --icon-imperios-fg: #f472b6;
+      --icon-territorios-bg: #1e2746;
+      --icon-territorios-fg: #93c5fd;
     }
 
-    /* Tema claro alternativo */
     [data-theme="light"] {
       --bg: #f4f7fb;
       --surface: #ffffff;
@@ -45,6 +48,14 @@
       --primary-container: #dbeafe;
       --on-primary-container: #1e3a8a;
       --backdrop: rgba(15, 23, 42, 0.55);
+      --icon-actual-bg: #dcfce7;
+      --icon-actual-fg: #047857;
+      --icon-pasado-bg: #fef3c7;
+      --icon-pasado-fg: #b45309;
+      --icon-imperios-bg: #fce7f3;
+      --icon-imperios-fg: #be185d;
+      --icon-territorios-bg: #dbeafe;
+      --icon-territorios-fg: #1d4ed8;
     }
 
     * {
@@ -60,14 +71,10 @@
       transition: background var(--md-transition), color var(--md-transition);
     }
 
-    /* =====================================================================
-       Header fijo superior
-       ===================================================================== */
     .app-header {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: var(--bg);
       background: color-mix(in srgb, var(--bg) 88%, transparent);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--outline);
@@ -120,7 +127,6 @@
       flex-wrap: wrap;
     }
 
-    /* Botones, píldoras y chips */
     .pill, .btn, .chip, .icon-btn {
       border: 1px solid var(--outline);
       background: var(--surface-high);
@@ -168,9 +174,6 @@
       transform: scale(0.96);
     }
 
-    /* =====================================================================
-       Buscador en forma de píldora y chips de categoría
-       ===================================================================== */
     .controls {
       max-width: 1200px;
       margin: 12px auto 0;
@@ -194,7 +197,6 @@
       color: var(--text);
       font: inherit;
       outline: none;
-      transition: border-color var(--md-transition);
     }
 
     .search-box input:focus {
@@ -231,9 +233,7 @@
       scrollbar-width: none;
     }
 
-    .chips::-webkit-scrollbar {
-      display: none;
-    }
+    .chips::-webkit-scrollbar { display: none; }
 
     .chip {
       border-radius: var(--md-radius-pill);
@@ -252,9 +252,6 @@
       font-weight: 600;
     }
 
-    /* =====================================================================
-       Grid responsivo de cartas con animación escalonada
-       ===================================================================== */
     .grid-wrap {
       max-width: 1200px;
       margin: 18px auto 48px;
@@ -288,7 +285,6 @@
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* Contenedor de bandera 16/10 con bordes redondeados y recorte limpio */
     .flag-stage {
       position: relative;
       background: var(--surface-high);
@@ -308,24 +304,25 @@
       display: block;
     }
 
-    /* Badge flotante dentro de la esquina superior derecha del contenedor */
     .badge {
       position: absolute;
       top: 16px;
       right: 16px;
-      background: rgba(15, 19, 24, 0.82);
-      color: #f8fafc;
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       backdrop-filter: blur(6px);
       padding: 4px 10px;
       border-radius: var(--md-radius-pill);
       font-size: 0.76rem;
-      font-weight: 600;
-      max-width: calc(100% - 32px);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
+
+    .badge-actual { background: var(--icon-actual-bg); color: var(--icon-actual-fg); }
+    .badge-pasado { background: var(--icon-pasado-bg); color: var(--icon-pasado-fg); }
+    .badge-imperios { background: var(--icon-imperios-bg); color: var(--icon-imperios-fg); }
+    .badge-territorios { background: var(--icon-territorios-bg); color: var(--icon-territorios-fg); }
 
     .flag-name {
       margin: 0;
@@ -336,12 +333,46 @@
     .flag-meta {
       display: flex;
       flex-direction: column;
-      gap: 4px;
-      font-size: 0.9rem;
+      gap: 7px;
+      font-size: 0.88rem;
       color: var(--text-muted);
     }
 
-    /* Fallback elegante cuando una imagen no carga */
+    .meta-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .meta-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .meta-icon-city {
+      background: var(--icon-territorios-bg);
+      color: var(--icon-territorios-fg);
+    }
+
+    .meta-icon-year {
+      background: var(--icon-pasado-bg);
+      color: var(--icon-pasado-fg);
+    }
+
+    .meta-icon-cat {
+      background: var(--icon-actual-bg);
+      color: var(--icon-actual-fg);
+    }
+
+    .meta-icon-file {
+      background: var(--icon-imperios-bg);
+      color: var(--icon-imperios-fg);
+    }
+
     .fallback-box {
       width: 100%;
       height: 100%;
@@ -358,9 +389,6 @@
       padding: 8px;
     }
 
-    /* =====================================================================
-       Modales de detalle y de añadir bandera
-       ===================================================================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -373,9 +401,7 @@
       padding: 16px;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal {
       width: 100%;
@@ -398,10 +424,7 @@
       gap: 10px;
     }
 
-    .modal-head h2 {
-      margin: 0;
-      font-size: 1.18rem;
-    }
+    .modal-head h2 { margin: 0; font-size: 1.18rem; }
 
     .modal-flag {
       width: 100%;
@@ -417,7 +440,6 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      border-radius: var(--md-radius-flag);
     }
 
     .field {
@@ -452,7 +474,6 @@
   </style>
 </head>
 <body>
-  <!-- Header fijo -->
   <header class="app-header">
     <div class="header-top">
       <div class="brand">
@@ -471,7 +492,7 @@
         <span class="pill" id="countPill">0 banderas</span>
         <button class="btn btn-primary" id="openAddBtn" type="button">+ Añadir</button>
         <button class="icon-btn" id="themeBtn" type="button" title="Cambiar tema" aria-label="Cambiar tema">
-          <svg id="themeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="4"/>
             <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
           </svg>
@@ -500,11 +521,9 @@
     </div>
   </header>
 
-  <!-- Grid principal de banderas -->
   <main class="grid-wrap" id="flagsGrid"></main>
 
-  <!-- Modal Detalle -->
-  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true">
     <div class="modal">
       <div class="modal-head">
         <h2 id="detailTitle">Bandera</h2>
@@ -515,11 +534,10 @@
     </div>
   </div>
 
-  <!-- Modal Añadir -->
-  <div class="modal-backdrop" id="addModal" role="dialog" aria-modal="true" aria-labelledby="addTitle">
+  <div class="modal-backdrop" id="addModal" role="dialog" aria-modal="true">
     <form class="modal" id="addForm">
       <div class="modal-head">
-        <h2 id="addTitle">Añadir bandera</h2>
+        <h2>Añadir bandera</h2>
         <button class="icon-btn" id="closeAddBtn" type="button" aria-label="Cerrar">✕</button>
       </div>
       <label class="field">
@@ -555,18 +573,21 @@
   </div>
 
   <script>
-    // Etiquetas legibles para los badges y filtros
-    const CATEGORY_LABELS = {
-      actual: "Actual",
-      pasado: "Pasado",
-      imperios: "Imperio",
-      territorios: "Territorio"
+    const CATEGORY_META = {
+      actual: { label: "Actual", badgeClass: "badge-actual" },
+      pasado: { label: "Pasado", badgeClass: "badge-pasado" },
+      imperios: { label: "Imperio", badgeClass: "badge-imperios" },
+      territorios: { label: "Territorio", badgeClass: "badge-territorios" }
     };
 
-    // Base de datos inicial de banderas.
-    // Las banderas históricas apuntan a la carpeta local Banderas/ del repositorio.
+    const ICONS = {
+      city: `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>`,
+      year: `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2h2v2h6V2h2v2h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2V2zm12 8H5v10h14V10z"/></svg>`,
+      cat: `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h7v7H4V4zm9 0h7v7h-7V4zM4 13h7v7H4v-7zm9 0h7v7h-7v-7z"/></svg>`,
+      file: `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 2v5h5"/></svg>`
+    };
+
     const FLAGS_DATA = [
-      // Países Actuales
       {
         name: "Colombia",
         capital: "Bogotá",
@@ -595,7 +616,6 @@
         category: "actual",
         image: "https://flagcdn.com/w640/fi.png"
       },
-      // Estados del Pasado
       {
         name: "Gran Colombia",
         capital: "Bogotá",
@@ -631,7 +651,6 @@
         category: "pasado",
         image: "Banderas/Flag of the Kingdom of Champasak.svg"
       },
-      // Imperios
       {
         name: "Imperio Romano",
         capital: "Roma",
@@ -658,24 +677,16 @@
     const STORAGE_CUSTOM_KEY = "vexilom3_custom_flags_v1";
     const STORAGE_THEME_KEY = "vexilom3_theme_v1";
 
-    let customFlags = [];
-    try {
-      customFlags = JSON.parse(localStorage.getItem(STORAGE_CUSTOM_KEY) || "[]");
-    } catch (err) {
-      customFlags = [];
-    }
-
+    let customFlags = JSON.parse(localStorage.getItem(STORAGE_CUSTOM_KEY) || "[]");
     let activeCategory = "todos";
     let searchQuery = "";
 
-    // Devuelve URLs absolutas (http/https/data/blob) tal cual y codifica rutas locales
     function resolveFlagSrc(path) {
       if (!path) return "";
       if (/^(https?:|data:|blob:)/i.test(path)) return path;
       return encodeURI(path);
     }
 
-    // Crea el elemento <img> con manejo de errores y fallback elegante
     function createFlagImage(flag, className = "") {
       const img = document.createElement("img");
       if (className) img.className = className;
@@ -694,23 +705,39 @@
       return img;
     }
 
+    function makeMetaRow(iconKey, iconClass, label, value) {
+      const row = document.createElement("div");
+      row.className = "meta-row";
+
+      const iconWrap = document.createElement("span");
+      iconWrap.className = `meta-icon ${iconClass}`;
+      iconWrap.setAttribute("aria-hidden", "true");
+      iconWrap.innerHTML = ICONS[iconKey];
+
+      const text = document.createElement("span");
+      text.innerHTML = `<strong>${label}:</strong> ${value}`;
+
+      row.append(iconWrap, text);
+      return row;
+      }
+
     function getAllFlags() {
       return [...FLAGS_DATA, ...customFlags];
     }
 
-    // Renderiza el grid aplicando filtros y búsqueda en tiempo real
     function renderGrid() {
       const grid = document.getElementById("flagsGrid");
       const q = searchQuery.trim().toLowerCase();
 
       const filtered = getAllFlags().filter((item) => {
+        const catInfo = CATEGORY_META[item.category] || { label: item.category };
         const matchCat = activeCategory === "todos" || item.category === activeCategory;
         const matchText =
           !q ||
           item.name.toLowerCase().includes(q) ||
           item.capital.toLowerCase().includes(q) ||
           item.year.toLowerCase().includes(q) ||
-          (CATEGORY_LABELS[item.category] || "").toLowerCase().includes(q);
+          catInfo.label.toLowerCase().includes(q);
         return matchCat && matchText;
       });
 
@@ -724,6 +751,11 @@
       }
 
       filtered.forEach((flag, idx) => {
+        const catInfo = CATEGORY_META[flag.category] || {
+          label: flag.category,
+          badgeClass: "badge-territorios"
+        };
+
         const card = document.createElement("article");
         card.className = "flag-card";
         card.style.animationDelay = `${Math.min(idx * 25, 240)}ms`;
@@ -733,8 +765,8 @@
         stage.appendChild(createFlagImage(flag));
 
         const badge = document.createElement("span");
-        badge.className = "badge";
-        badge.textContent = CATEGORY_LABELS[flag.category] || flag.category;
+        badge.className = `badge ${catInfo.badgeClass}`;
+        badge.innerHTML = `${ICONS.cat}<span>${catInfo.label}</span>`;
         stage.appendChild(badge);
 
         const title = document.createElement("h2");
@@ -743,10 +775,10 @@
 
         const meta = document.createElement("div");
         meta.className = "flag-meta";
-        meta.innerHTML = `
-          <div><strong>Capital:</strong> ${flag.capital}</div>
-          <div><strong>Año:</strong> ${flag.year}</div>
-        `;
+        meta.append(
+          makeMetaRow("city", "meta-icon-city", "Capital", flag.capital),
+          makeMetaRow("year", "meta-icon-year", "Año", flag.year)
+        );
 
         card.append(stage, title, meta);
         card.addEventListener("click", () => openDetail(flag));
@@ -754,47 +786,34 @@
       });
     }
 
-    // Abre el modal de detalle con la información completa de la bandera
     function openDetail(flag) {
+      const catInfo = CATEGORY_META[flag.category] || { label: flag.category };
       document.getElementById("detailTitle").textContent = flag.name;
       const box = document.getElementById("detailFlagBox");
       box.innerHTML = "";
       box.appendChild(createFlagImage(flag));
-      document.getElementById("detailMeta").innerHTML = `
-        <div><strong>Categoría:</strong> ${CATEGORY_LABELS[flag.category] || flag.category}</div>
-        <div><strong>Capital:</strong> ${flag.capital}</div>
-        <div><strong>Año:</strong> ${flag.year}</div>
-        <div><strong>Archivo:</strong> ${flag.image}</div>
-      `;
+
+      const meta = document.getElementById("detailMeta");
+      meta.innerHTML = "";
+      meta.append(
+        makeMetaRow("cat", "meta-icon-cat", "Categoría", catInfo.label),
+        makeMetaRow("city", "meta-icon-city", "Capital", flag.capital),
+        makeMetaRow("year", "meta-icon-year", "Año", flag.year),
+        makeMetaRow("file", "meta-icon-file", "Archivo", flag.image)
+      );
       document.getElementById("detailModal").classList.add("open");
     }
 
-    // Aplica y persiste el tema claro/oscuro en localStorage
     function applyTheme(theme) {
       document.documentElement.setAttribute("data-theme", theme);
-      try {
-        localStorage.setItem(STORAGE_THEME_KEY, theme);
-      } catch (err) {
-        // Ignorar si localStorage está bloqueado
-      }
-      const icon = document.getElementById("themeIcon");
-      if (theme === "dark") {
-        icon.innerHTML = `
-          <circle cx="12" cy="12" r="4"/>
-          <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-        `;
-      } else {
-        icon.innerHTML = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`;
-      }
+      localStorage.setItem(STORAGE_THEME_KEY, theme);
     }
 
-    // Eventos de tema
     document.getElementById("themeBtn").addEventListener("click", () => {
       const current = document.documentElement.getAttribute("data-theme") || "dark";
       applyTheme(current === "dark" ? "light" : "dark");
     });
 
-    // Eventos de búsqueda
     const searchInput = document.getElementById("searchInput");
     searchInput.addEventListener("input", (e) => {
       searchQuery = e.target.value;
@@ -804,11 +823,9 @@
     document.getElementById("clearSearchBtn").addEventListener("click", () => {
       searchInput.value = "";
       searchQuery = "";
-      searchInput.focus();
       renderGrid();
     });
 
-    // Eventos de chips de categoría
     document.getElementById("categoryChips").addEventListener("click", (e) => {
       const chip = e.target.closest(".chip");
       if (!chip) return;
@@ -817,14 +834,12 @@
       renderGrid();
     });
 
-    // Eventos de modal de detalle
     const detailModal = document.getElementById("detailModal");
     document.getElementById("closeDetailBtn").addEventListener("click", () => detailModal.classList.remove("open"));
     detailModal.addEventListener("click", (e) => {
       if (e.target === detailModal) detailModal.classList.remove("open");
     });
 
-    // Eventos de modal para añadir bandera
     const addModal = document.getElementById("addModal");
     const addForm = document.getElementById("addForm");
     document.getElementById("openAddBtn").addEventListener("click", () => addModal.classList.add("open"));
@@ -844,25 +859,15 @@
         category: data.category,
         image: data.image.trim()
       });
-      try {
-        localStorage.setItem(STORAGE_CUSTOM_KEY, JSON.stringify(customFlags));
-      } catch (err) {
-        // Ignorar si localStorage está bloqueado
-      }
+      localStorage.setItem(STORAGE_CUSTOM_KEY, JSON.stringify(customFlags));
       addForm.reset();
       addModal.classList.remove("open");
       renderGrid();
     });
 
-    // Inicialización
-    let savedTheme = "dark";
-    try {
-      savedTheme = localStorage.getItem(STORAGE_THEME_KEY) || "dark";
-    } catch (err) {
-      savedTheme = "dark";
-    }
-    applyTheme(savedTheme);
+    applyTheme(localStorage.getItem(STORAGE_THEME_KEY) || "dark");
     renderGrid();
   </script>
 </body>
 </html>
+ 

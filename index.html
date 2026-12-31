@@ -24,7 +24,7 @@
       --on-primary: #0b2246;
       --primary-container: #1b3a6b;
       --on-primary-container: #d8e6ff;
-      --backdrop: rgba(4, 7, 12, 0.72);
+      --backdrop: rgba(4, 7, 12, 0.78);
       --icon-actual-bg: #16382b;
       --icon-actual-fg: #6ee7b7;
       --icon-pasado-bg: #3a2b14;
@@ -47,7 +47,7 @@
       --on-primary: #ffffff;
       --primary-container: #dbeafe;
       --on-primary-container: #1e3a8a;
-      --backdrop: rgba(15, 23, 42, 0.55);
+      --backdrop: rgba(15, 23, 42, 0.62);
       --icon-actual-bg: #dcfce7;
       --icon-actual-fg: #047857;
       --icon-pasado-bg: #fef3c7;
@@ -63,12 +63,17 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    body {
+    html, body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       transition: background var(--md-transition), color var(--md-transition);
+    }
+
+    body.modal-open {
+      overflow: hidden;
+      touch-action: none;
     }
 
     .app-header {
@@ -108,17 +113,8 @@
       flex-shrink: 0;
     }
 
-    .brand h1 {
-      margin: 0;
-      font-size: 1.25rem;
-      line-height: 1.15;
-    }
-
-    .brand p {
-      margin: 2px 0 0;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
+    .brand h1 { margin: 0; font-size: 1.25rem; line-height: 1.15; }
+    .brand p { margin: 2px 0 0; font-size: 0.85rem; color: var(--text-muted); }
 
     .header-actions {
       display: flex;
@@ -170,9 +166,7 @@
       place-items: center;
     }
 
-    .btn:active, .chip:active, .icon-btn:active {
-      transform: scale(0.96);
-    }
+    .btn:active, .chip:active, .icon-btn:active { transform: scale(0.96); }
 
     .controls {
       max-width: 1200px;
@@ -182,11 +176,7 @@
       gap: 10px;
     }
 
-    .search-box {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
+    .search-box { position: relative; display: flex; align-items: center; }
 
     .search-box input {
       width: 100%;
@@ -199,9 +189,7 @@
       outline: none;
     }
 
-    .search-box input:focus {
-      border-color: var(--primary);
-    }
+    .search-box input:focus { border-color: var(--primary); }
 
     .search-icon {
       position: absolute;
@@ -289,7 +277,6 @@
       position: relative;
       background: var(--surface-high);
       border-radius: var(--md-radius-flag);
-      padding: 10px;
       aspect-ratio: 16 / 10;
       display: grid;
       place-items: center;
@@ -299,15 +286,14 @@
     .flag-stage img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      border-radius: calc(var(--md-radius-flag) - 4px);
+      object-fit: contain;
       display: block;
     }
 
     .badge {
       position: absolute;
-      top: 16px;
-      right: 16px;
+      top: 10px;
+      right: 10px;
       display: inline-flex;
       align-items: center;
       gap: 5px;
@@ -324,11 +310,7 @@
     .badge-imperios { background: var(--icon-imperios-bg); color: var(--icon-imperios-fg); }
     .badge-territorios { background: var(--icon-territorios-bg); color: var(--icon-territorios-fg); }
 
-    .flag-name {
-      margin: 0;
-      font-size: 1.08rem;
-      font-weight: 700;
-    }
+    .flag-name { margin: 0; font-size: 1.08rem; font-weight: 700; }
 
     .flag-meta {
       display: flex;
@@ -338,11 +320,7 @@
       color: var(--text-muted);
     }
 
-    .meta-row {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
+    .meta-row { display: flex; align-items: center; gap: 9px; }
 
     .meta-icon {
       width: 28px;
@@ -353,30 +331,14 @@
       flex-shrink: 0;
     }
 
-    .meta-icon-city {
-      background: var(--icon-territorios-bg);
-      color: var(--icon-territorios-fg);
-    }
-
-    .meta-icon-year {
-      background: var(--icon-pasado-bg);
-      color: var(--icon-pasado-fg);
-    }
-
-    .meta-icon-cat {
-      background: var(--icon-actual-bg);
-      color: var(--icon-actual-fg);
-    }
-
-    .meta-icon-file {
-      background: var(--icon-imperios-bg);
-      color: var(--icon-imperios-fg);
-    }
+    .meta-icon-city { background: var(--icon-territorios-bg); color: var(--icon-territorios-fg); }
+    .meta-icon-year { background: var(--icon-pasado-bg); color: var(--icon-pasado-fg); }
+    .meta-icon-cat { background: var(--icon-actual-bg); color: var(--icon-actual-fg); }
+    .meta-icon-file { background: var(--icon-imperios-bg); color: var(--icon-imperios-fg); }
 
     .fallback-box {
       width: 100%;
       height: 100%;
-      border-radius: calc(var(--md-radius-flag) - 4px);
       background: var(--surface-variant);
       color: var(--text-muted);
       display: flex;
@@ -399,6 +361,7 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
+      overscroll-behavior: contain;
     }
 
     .modal-backdrop.open { display: flex; }
@@ -415,15 +378,10 @@
       gap: 14px;
       max-height: 90vh;
       overflow-y: auto;
+      overscroll-behavior: contain;
     }
 
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
+    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .modal-head h2 { margin: 0; font-size: 1.18rem; }
 
     .modal-flag {
@@ -436,18 +394,9 @@
       place-items: center;
     }
 
-    .modal-flag img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+    .modal-flag img { width: 100%; height: 100%; object-fit: contain; }
 
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 0.9rem;
-    }
+    .field { display: flex; flex-direction: column; gap: 6px; font-size: 0.9rem; }
 
     .field input, .field select {
       padding: 11px 14px;
@@ -458,11 +407,13 @@
       font: inherit;
     }
 
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 6px;
+    .modal-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+    .modal-actions-right { display: flex; gap: 8px; }
+
+    .hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.35;
     }
 
     .empty {
@@ -540,6 +491,9 @@
         <h2>Añadir bandera</h2>
         <button class="icon-btn" id="closeAddBtn" type="button" aria-label="Cerrar">✕</button>
       </div>
+      <p class="hint">
+        Se guarda en tu navegador (localStorage). Si quieres que aparezca para todos en GitHub Pages, exporta el JSON y agrégalo a <code>FLAGS_DATA</code>.
+      </p>
       <label class="field">
         Nombre
         <input name="name" required placeholder="Ej. Gran Colombia" />
@@ -566,8 +520,11 @@
         <input name="image" required placeholder="Ej. Banderas/Flag of Gran Colombia.svg" />
       </label>
       <div class="modal-actions">
-        <button class="btn" id="cancelAddBtn" type="button">Cancelar</button>
-        <button class="btn btn-primary" type="submit">Guardar</button>
+        <button class="btn" id="exportCustomBtn" type="button">Exportar JSON</button>
+        <div class="modal-actions-right">
+          <button class="btn" id="cancelAddBtn" type="button">Cancelar</button>
+          <button class="btn btn-primary" type="submit">Guardar</button>
+        </div>
       </div>
     </form>
   </div>
@@ -588,90 +545,18 @@
     };
 
     const FLAGS_DATA = [
-      {
-        name: "Colombia",
-        capital: "Bogotá",
-        year: "1810 (Bandera: 1861)",
-        category: "actual",
-        image: "https://flagcdn.com/w640/co.png"
-      },
-      {
-        name: "Japón",
-        capital: "Tokio",
-        year: "1999",
-        category: "actual",
-        image: "https://flagcdn.com/w640/jp.png"
-      },
-      {
-        name: "Canadá",
-        capital: "Ottawa",
-        year: "1867 (Bandera: 1965)",
-        category: "actual",
-        image: "https://flagcdn.com/w640/ca.png"
-      },
-      {
-        name: "Finlandia",
-        capital: "Helsinki",
-        year: "1917",
-        category: "actual",
-        image: "https://flagcdn.com/w640/fi.png"
-      },
-      {
-        name: "Gran Colombia",
-        capital: "Bogotá",
-        year: "1819 - 1831",
-        category: "pasado",
-        image: "Banderas/Flag of Gran Colombia.svg"
-      },
-      {
-        name: "Zaire",
-        capital: "Kinsasa",
-        year: "1971 - 1997",
-        category: "pasado",
-        image: "Banderas/Flag of Zaire (1971–1997).svg"
-      },
-      {
-        name: "Vietnam del Sur",
-        capital: "Saigón",
-        year: "1955 - 1975",
-        category: "pasado",
-        image: "Banderas/Flag of South Vietnam.svg"
-      },
-      {
-        name: "República de Cospaia",
-        capital: "Cospaia",
-        year: "1440 - 1826",
-        category: "pasado",
-        image: "Banderas/Flag of Cospaia.svg"
-      },
-      {
-        name: "Reino de Champasak",
-        capital: "Champasak",
-        year: "1713 - 1947",
-        category: "pasado",
-        image: "Banderas/Flag of the Kingdom of Champasak.svg"
-      },
-      {
-        name: "Imperio Romano",
-        capital: "Roma",
-        year: "27 a.C. - 476 d.C.",
-        category: "imperios",
-        image: "Banderas/Archivo_Flag of the Roman Empire.svg"
-      },
-      {
-        name: "Imperio Austriaco / Habsburgo",
-        capital: "Viena",
-        year: "1804 - 1867",
-        category: "imperios",
-        image: "Banderas/Flag of the Habsburg Monarchy.svg"
-      },
-      {
-        name: "Imperio Español (Cruz de Borgoña)",
-        capital: "Madrid",
-        year: "1506 - 1701",
-        category: "imperios",
-        image: "Banderas/Flag of Cross of Burgundy.svg"
-      }
+      { name: "Colombia", capital: "Bogotá", year: "1810 (Bandera: 1861)", category: "actual", image: "https://flagcdn.com/w640/co.png" },
+      { name: "Japón", capital: "Tokio", year: "1999", category: "actual", image: "https://flagcdn.com/w640/jp.png" },
+      { name: "Canadá", capital: "Ottawa", year: "1867 (Bandera: 1965)", category: "actual", image: "https://flagcdn.com/w640/ca.png" },
+      { name: "Finlandia", capital: "Helsinki", year: "1917", category: "actual", image: "https://flagcdn.com/w640/fi.png" },
+      { name: "Gran Colombia", capital: "Bogotá", year: "1819 - 1831", category: "pasado", image: "Banderas/Flag of Gran Colombia.svg" },
+      { name: "Zaire", capital: "Kinsasa", year: "1971 - 1997", category: "pasado", image: "Banderas/Flag of Zaire (1971–1997).svg" },
+      { name: "Vietnam del Sur", capital: "Saigón", year: "1955 - 1975", category: "pasado", image: "Banderas/Flag of South Vietnam.svg" },
+      { name: "República de Cospaia", capital: "Cospaia", year: "1440 - 1826", category: "pasado", image: "Banderas/Flag of Cospaia.svg" },
+      { name: "Reino de Champasak", capital: "Champasak", year: "1713 - 1947", category: "pasado", image: "Banderas/Flag of the Kingdom of Champasak.svg" },
+      { name: "Imperio Romano", capital: "Roma", year: "27 a.C. - 476 d.C.", category: "imperios", image: "Banderas/Archivo_Flag of the Roman Empire.svg" },
+      { name: "Imperio Austriaco / Habsburgo", capital: "Viena", year: "1804 - 1867", category: "imperios", image: "Banderas/Flag of the Habsburg Monarchy.svg" },
+      { name: "Imperio Español (Cruz de Borgoña)", capital: "Madrid", year: "1506 - 1701", category: "imperios", image: "Banderas/Flag of Cross of Burgundy.svg" }
     ];
 
     const STORAGE_CUSTOM_KEY = "vexilom3_custom_flags_v1";
@@ -680,6 +565,34 @@
     let customFlags = JSON.parse(localStorage.getItem(STORAGE_CUSTOM_KEY) || "[]");
     let activeCategory = "todos";
     let searchQuery = "";
+    let scrollYBeforeModal = 0;
+
+    function syncBodyScrollLock() {
+      const anyOpen = document.querySelector(".modal-backdrop.open");
+      if (anyOpen && !document.body.classList.contains("modal-open")) {
+        scrollYBeforeModal = window.scrollY || window.pageYOffset || 0;
+        document.body.style.top = `-${scrollYBeforeModal}px`;
+        document.body.style.position = "fixed";
+        document.body.style.width = "100%";
+        document.body.classList.add("modal-open");
+      } else if (!anyOpen && document.body.classList.contains("modal-open")) {
+        document.body.classList.remove("modal-open");
+        document.body.style.position = "";
+        document.body.style.top = "";
+        document.body.style.width = "";
+        window.scrollTo(0, scrollYBeforeModal);
+      }
+    }
+
+    function openModal(el) {
+      el.classList.add("open");
+      syncBodyScrollLock();
+    }
+
+    function closeModal(el) {
+      el.classList.remove("open");
+      syncBodyScrollLock();
+    }
 
     function resolveFlagSrc(path) {
       if (!path) return "";
@@ -697,7 +610,7 @@
 
       img.addEventListener("error", () => {
         const box = document.createElement("div");
-        box.className = "fallback-box";
+        box.className = "fallback-box;
         box.innerHTML = `<strong>Imagen no disponible</strong><span>Revisa la ruta en Banderas/</span>`;
         img.replaceWith(box);
       }, { once: true });
@@ -719,7 +632,7 @@
 
       row.append(iconWrap, text);
       return row;
-      }
+    }
 
     function getAllFlags() {
       return [...FLAGS_DATA, ...customFlags];
@@ -801,7 +714,7 @@
         makeMetaRow("year", "meta-icon-year", "Año", flag.year),
         makeMetaRow("file", "meta-icon-file", "Archivo", flag.image)
       );
-      document.getElementById("detailModal").classList.add("open");
+      openModal(document.getElementById("detailModal"));
     }
 
     function applyTheme(theme) {
@@ -835,18 +748,34 @@
     });
 
     const detailModal = document.getElementById("detailModal");
-    document.getElementById("closeDetailBtn").addEventListener("click", () => detailModal.classList.remove("open"));
+    document.getElementById("closeDetailBtn").addEventListener("click", () => closeModal(detailModal));
     detailModal.addEventListener("click", (e) => {
-      if (e.target === detailModal) detailModal.classList.remove("open");
+      if (e.target === detailModal) closeModal(detailModal);
     });
 
     const addModal = document.getElementById("addModal");
     const addForm = document.getElementById("addForm");
-    document.getElementById("openAddBtn").addEventListener("click", () => addModal.classList.add("open"));
-    document.getElementById("closeAddBtn").addEventListener("click", () => addModal.classList.remove("open"));
-    document.getElementById("cancelAddBtn").addEventListener("click", () => addModal.classList.remove("open"));
+    document.getElementById("openAddBtn").addEventListener("click", () => openModal(addModal));
+    document.getElementById("closeAddBtn").addEventListener("click", () => closeModal(addModal));
+    document.getElementById("cancelAddBtn").addEventListener("click", () => closeModal(addModal));
     addModal.addEventListener("click", (e) => {
-      if (e.target === addModal) addModal.classList.remove("open");
+      if (e.target === addModal) closeModal(addModal);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      const openBackdrop = document.querySelector(".modal-backdrop.open");
+      if (openBackdrop) closeModal(openBackdrop);
+    });
+
+    document.getElementById("exportCustomBtn").addEventListener("click", async () => {
+      const payload = JSON.stringify(customFlags, null, 2);
+      try {
+        await navigator.clipboard.writeText(payload);
+        alert("JSON de tus banderas personalizadas copiado al portapapeles.");
+      } catch {
+        prompt("Copia este JSON para pegarlo en FLAGS_DATA:", payload);
+      }
     });
 
     addForm.addEventListener("submit", (e) => {
@@ -861,7 +790,7 @@
       });
       localStorage.setItem(STORAGE_CUSTOM_KEY, JSON.stringify(customFlags));
       addForm.reset();
-      addModal.classList.remove("open");
+      closeModal(addModal);
       renderGrid();
     });
 
@@ -870,4 +799,3 @@
   </script>
 </body>
 </html>
- 

@@ -610,7 +610,7 @@
 
       img.addEventListener("error", () => {
         const box = document.createElement("div");
-        box.className = "fallback-box;
+        box.className = "fallback-box";
         box.innerHTML = `<strong>Imagen no disponible</strong><span>Revisa la ruta en Banderas/</span>`;
         img.replaceWith(box);
       }, { once: true });
